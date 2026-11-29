@@ -1,70 +1,120 @@
 ---
+import Icon from "./Icon.astro";
 import { business } from "../data/business";
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
-  <div class="footer__info">
-    <div>
-      <h2>Adresse</h2>
-      <p>{business.address.street}, {business.address.postalCode} {business.address.city}</p>
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <p class="footer__name">Taxikules</p>
+      <p class="footer__slogan">{business.slogan}</p>
     </div>
-    <div>
-      <h2>Telefon</h2>
-      <p><a href={business.phone.href}>{business.phone.international}</a></p>
-    </div>
-    <div>
-      <h2>E-Mail</h2>
-      <p><a href={`mailto:${business.email}`}>{business.email}</a></p>
-    </div>
+
+    <ul class="footer__contact">
+      <li>
+        <Icon name="phone" />
+        <a href={business.phone.href}>{business.phone.international}</a>
+      </li>
+      <li>
+        <Icon name="whatsapp" />
+        <a href={business.whatsapp.href} target="_blank" rel="noopener">WhatsApp {business.whatsapp.display}</a>
+      </li>
+      <li>
+        <Icon name="mail" />
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+      </li>
+      <li>
+        <Icon name="pin" />
+        <span>{business.address.street}, {business.address.postalCode} {business.address.city}</span>
+      </li>
+      <li>
+        <Icon name="instagram" />
+        <a href={business.instagram} target="_blank" rel="noopener">Instagram</a>
+      </li>
+    </ul>
   </div>
 
-  <nav class="footer__links" aria-label="Rechtliches">
-    <a href="/impressum">Impressum</a>
-    <a href="/datenschutz">Datenschutz</a>
-  </nav>
-
-  <p class="footer__copyright">© {year} Taxikules. Alle Rechte vorbehalten.</p>
+  <div class="wrap footer__bottom">
+    <p>© {year} Taxikules</p>
+    <nav aria-label="Rechtliches" class="footer__legal">
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+    </nav>
+  </div>
 </footer>
 
 <style>
   .footer {
-    background: var(--color-surface);
-    color: var(--color-accent);
-    padding: 24px 10px;
-    text-align: center;
-  }
-
-  .footer__info {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .footer h2 {
-    font-size: 1.2rem;
-    margin-bottom: 4px;
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+    padding-top: 48px;
   }
 
   .footer a {
-    color: var(--color-accent);
+    color: var(--color-on-dark);
   }
 
-  .footer__links {
+  .footer__grid {
+    display: grid;
+    gap: 28px;
+  }
+
+  .footer__name {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+
+  .footer__slogan {
+    color: var(--color-on-dark-muted);
+    margin-top: 6px;
+  }
+
+  .footer__contact {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .footer__contact li {
     display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-top: 16px;
+    gap: 12px;
+    align-items: center;
   }
 
-  .footer__links a {
-    padding: 10px 4px;
+  .footer__contact :global(svg) {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--color-on-dark-muted);
   }
 
-  .footer__copyright {
-    margin-top: 10px;
+  .footer__bottom {
+    margin-top: 40px;
+    padding-block: 20px;
+    border-top: 1px solid #3a3936;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--color-on-dark-muted);
     font-size: 0.9rem;
-    color: var(--color-muted);
+  }
+
+  .footer__legal {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer__legal a {
+    padding-block: 6px;
+  }
+
+  @media (min-width: 900px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 </style>

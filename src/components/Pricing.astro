@@ -1,52 +1,99 @@
 ---
-import { prices } from "../data/business";
+import { tariff, priceNotes } from "../data/business";
 ---
 
-<section id="pricing" class="section pricing">
-  <h2 class="section__title">Unsere Tarife in Kassel</h2>
-  <p class="pricing__subtitle">Transparente Preise für alle Dienstleistungen.</p>
-  <div class="card-grid container">
-    {prices.map((p) => (
-      <div class="pricing__card">
-        <h3>{p.title}</h3>
-        <ul>
-          {p.details.map((d) => <li>{d}</li>)}
-        </ul>
-      </div>
-    ))}
+<section id="preise" class="section pricing">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">Preise</span>
+      <h2 class="section__title">Tarif Kassel</h2>
+      <p class="section__lead">Transparente Preise, keine versteckten Kosten.</p>
+    </div>
+
+    <dl class="tariff">
+      {tariff.map((t) => (
+        <div class="tariff__tile card">
+          <dt>{t.label}</dt>
+          <dd>{t.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <ul class="notes">
+      {priceNotes.map((n) => (
+        <li class="notes__item">
+          <h3>{n.title}</h3>
+          <p>{n.text}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
   .pricing {
-    background: var(--color-surface-2);
+    background: var(--color-bg-deep);
   }
 
-  .pricing__subtitle {
-    font-size: 1.2rem;
-    margin-bottom: 20px;
-  }
-
-  .pricing__card {
-    background: var(--color-card-2);
-    color: var(--color-text);
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: var(--shadow);
-    text-align: left;
-  }
-
-  .pricing__card h3 {
-    font-size: 1.4rem;
-    margin-bottom: 10px;
-    padding-bottom: 5px;
-    border-bottom: 2px solid var(--color-accent);
-  }
-
-  .pricing__card ul {
-    list-style: none;
+  .tariff {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
     margin: 0;
+  }
+
+  .tariff__tile {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tariff__tile dt {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+
+  .tariff__tile dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 6vw, 2.1rem);
+    line-height: 1.1;
+  }
+
+  .notes {
+    list-style: none;
     padding: 0;
-    line-height: 1.8;
+    margin-top: 16px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .notes__item {
+    padding: 16px 18px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line);
+    background: var(--color-bg);
+  }
+
+  .notes__item p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 900px) {
+    .tariff {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tariff__tile {
+      padding: 24px;
+    }
+
+    .notes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
   }
 </style>

@@ -12,35 +12,40 @@ const { title, description, noindex = false } = Astro.props;
 
 <Base title={`${title} – Taxikules`} description={description} noindex={noindex}>
   <section class="section legal">
-    <article class="bubble">
-      <h1 class="legal__title">{title}</h1>
-      <slot />
-    </article>
+    <div class="wrap">
+      <article class="legal__card card">
+        <h1 class="legal__title">{title}</h1>
+        <slot />
+      </article>
+    </div>
   </section>
 </Base>
 
 <style>
-  .legal {
-    padding-top: calc(var(--header-height) + 32px);
-    background: var(--color-surface);
-    min-height: 80vh;
+  .legal__card {
+    max-width: 760px;
+    margin-inline: auto;
+    padding: clamp(24px, 6vw, 48px);
   }
 
   .legal__title {
-    font-size: 2rem;
-    text-align: center;
-    margin-bottom: 20px;
+    font-size: clamp(2rem, 7vw, 2.75rem);
+    margin-bottom: 24px;
   }
 
-  .legal :global(a) {
-    color: var(--color-on-accent);
+  .legal__card :global(h2) {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin: 28px 0 8px;
   }
 
-  .legal :global(h2) {
-    font-size: 1.4rem;
+  .legal__card :global(p) {
+    margin: 8px 0;
   }
 
-  .legal :global(h3) {
-    font-size: 1.1rem;
+  .legal__card :global(ul) {
+    padding-left: 1.2em;
+    margin: 8px 0;
   }
 </style>
