@@ -1,0 +1,70 @@
+---
+import Icon from "./Icon.astro";
+import { business } from "../data/business";
+---
+
+<nav class="callbar" aria-label="Schnellkontakt">
+  <a class="callbar__item callbar__item--primary" href={business.phone.href}>
+    <Icon name="phone" />
+    Anrufen
+  </a>
+  <a class="callbar__item" href={business.whatsapp.href} target="_blank" rel="noopener">
+    <Icon name="whatsapp" />
+    WhatsApp
+  </a>
+  <a class="callbar__item" href="/#buchen">
+    <Icon name="calendar" />
+    Buchen
+  </a>
+</nav>
+
+<style>
+  .callbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-line);
+    box-shadow: 0 -6px 20px rgba(30, 30, 30, 0.08);
+  }
+
+  .callbar__item {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  .callbar__item :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .callbar__item--primary {
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+  }
+
+  .callbar__item--primary:hover {
+    color: var(--color-on-dark);
+  }
+
+  @media (min-width: 900px) {
+    .callbar {
+      display: none;
+    }
+  }
+</style>

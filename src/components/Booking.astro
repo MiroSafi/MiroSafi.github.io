@@ -1,0 +1,346 @@
+---
+import Icon from "./Icon.astro";
+import { business, emailjs } from "../data/business";
+---
+
+<section id="buchen" class="section booking">
+  <div class="wrap booking__grid">
+    <div class="section__head booking__head">
+      <span class="eyebrow">Reservieren</span>
+      <h2 class="section__title">Fahrt im Voraus buchen</h2>
+      <p class="section__lead">
+        Schicken Sie uns Ihre Fahrt, wir bestätigen sie telefonisch oder per E-Mail. Für sofortige Fahrten rufen Sie
+        uns am besten direkt an.
+      </p>
+      <div class="booking__direct">
+        <a class="button button--dark" href={business.phone.href}>
+          <Icon name="phone" />
+          {business.phone.display}
+        </a>
+        <a class="button button--ghost" href={business.whatsapp.href} target="_blank" rel="noopener">
+          <Icon name="whatsapp" />
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="booking__card card">
+      <form
+        class="form"
+        novalidate
+        data-service={emailjs.serviceId}
+        data-template={emailjs.templateId}
+        data-key={emailjs.publicKey}
+      >
+        <fieldset class="form__set">
+          <legend>Ihre Fahrt</legend>
+          <div class="field field--full">
+            <label for="abholadresse">Abholadresse *</label>
+            <input id="abholadresse" name="abholadresse" type="text" autocomplete="street-address" required />
+          </div>
+          <div class="field field--full">
+            <label for="zieladresse">Zieladresse</label>
+            <input id="zieladresse" name="zieladresse" type="text" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="termin">Datum *</label>
+            <input id="termin" name="termin" type="date" required />
+          </div>
+          <div class="field">
+            <label for="zeit">Uhrzeit *</label>
+            <input id="zeit" name="zeit" type="time" required />
+          </div>
+          <div class="field">
+            <label for="passagiere">Fahrgäste</label>
+            <input id="passagiere" name="passagiere" type="number" min="1" max="16" value="1" inputmode="numeric" />
+          </div>
+        </fieldset>
+
+        <fieldset class="form__set">
+          <legend>Ihre Kontaktdaten</legend>
+          <div class="field field--full">
+            <label for="name">Name *</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="telefon">Telefon *</label>
+            <input id="telefon" name="telefon" type="tel" autocomplete="tel" required />
+          </div>
+          <div class="field">
+            <label for="email">E-Mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" />
+          </div>
+          <div class="field field--full">
+            <label for="message">Nachricht</label>
+            <textarea id="message" name="message" rows="3" placeholder="z. B. viel Gepäck, Kindersitz, Rollstuhl"></textarea>
+          </div>
+        </fieldset>
+
+        <label class="form__consent">
+          <input type="checkbox" name="consent" required />
+          <span>
+            Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der
+            <a href="/datenschutz">Datenschutzerklärung</a>. *
+          </span>
+        </label>
+
+        <p class="form__error" role="alert" hidden></p>
+        <button class="button button--accent form__submit" type="submit">Anfrage senden</button>
+        <p class="form__hint">* Pflichtfeld</p>
+      </form>
+
+      <div class="form__success" role="status" hidden>
+        <span class="form__success-icon"><Icon name="check" /></span>
+        <h3>Danke, Ihre Anfrage ist da!</h3>
+        <p>Wir melden uns in Kürze, um Ihre Fahrt zu bestätigen. Eilig? Rufen Sie uns an: <a href={business.phone.href}>{business.phone.display}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import emailjs from "@emailjs/browser";
+
+  const form = document.querySelector<HTMLFormElement>(".form");
+  const errorBox = form?.querySelector<HTMLParagraphElement>(".form__error");
+  const submit = form?.querySelector<HTMLButtonElement>(".form__submit");
+  const success = document.querySelector<HTMLDivElement>(".form__success");
+  const dateInput = form?.querySelector<HTMLInputElement>("#termin");
+
+  // Default the date to today (local time) and block past dates.
+  if (dateInput) {
+    const now = new Date();
+    const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    dateInput.min = today;
+    if (!dateInput.value) dateInput.value = today;
+  }
+
+  const messages: Record<string, string> = {
+    abholadresse: "Bitte geben Sie eine Abholadresse an.",
+    termin: "Bitte wählen Sie ein Datum (heute oder später).",
+    zeit: "Bitte wählen Sie eine Uhrzeit.",
+    name: "Bitte geben Sie Ihren Namen an.",
+    telefon: "Bitte geben Sie eine Telefonnummer an, damit wir Sie erreichen.",
+    email: "Bitte prüfen Sie die E-Mail-Adresse.",
+    passagiere: "Bitte geben Sie zwischen 1 und 16 Fahrgäste an.",
+    consent: "Bitte bestätigen Sie die Einwilligung zur Datenverarbeitung.",
+  };
+
+  function showError(text: string) {
+    if (!errorBox) return;
+    errorBox.textContent = text;
+    errorBox.hidden = false;
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form || !submit || !errorBox) return;
+    errorBox.hidden = true;
+
+    // German validation messages, focus the first problem.
+    const invalid = Array.from(form.elements).find(
+      (el): el is HTMLInputElement => el instanceof HTMLInputElement && !el.checkValidity(),
+    );
+    form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    if (invalid) {
+      invalid.setAttribute("aria-invalid", "true");
+      // Show the message right under the field that needs attention.
+      invalid.closest(".field, .form__consent")?.after(errorBox);
+      showError(messages[invalid.name] ?? "Bitte prüfen Sie Ihre Angaben.");
+      invalid.focus();
+      return;
+    }
+
+    const data = new FormData(form);
+    const params: Record<string, string> = {};
+    for (const key of ["name", "email", "telefon", "abholadresse", "zieladresse", "termin", "zeit", "passagiere", "message"]) {
+      params[key] = String(data.get(key) ?? "");
+    }
+
+    submit.disabled = true;
+    submit.textContent = "Wird gesendet …";
+
+    try {
+      await emailjs.send(form.dataset.service!, form.dataset.template!, params, { publicKey: form.dataset.key! });
+      form.hidden = true;
+      if (success) success.hidden = false;
+    } catch {
+      submit.before(errorBox);
+      showError("Das hat leider nicht geklappt. Bitte rufen Sie uns an oder schreiben Sie uns per WhatsApp.");
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Anfrage senden";
+    }
+  });
+</script>
+
+<style>
+  .booking {
+    background: var(--color-bg-deep);
+  }
+
+  .booking__grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  .booking__head {
+    margin-bottom: 0;
+  }
+
+  .booking__direct {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .booking__card {
+    padding: 20px;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form__set {
+    border: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .form__set legend {
+    padding: 0;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .field--full {
+    grid-column: 1 / -1;
+  }
+
+  .field label {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    border-color: var(--color-accent);
+  }
+
+  .field input[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+
+  .form__consent {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+
+  .form__consent input {
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    accent-color: var(--color-accent);
+  }
+
+  .form__error {
+    grid-column: 1 / -1;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: #fbe9e7;
+    color: var(--color-error);
+    font-size: 0.95rem;
+  }
+
+  .form__submit {
+    width: 100%;
+  }
+
+  .form__hint {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    margin-top: -10px;
+  }
+
+  .form__success {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 4px;
+  }
+
+  .form__success[hidden] {
+    display: none;
+  }
+
+  .form__success-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .form__success-icon :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+
+  .form__success h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.6rem;
+  }
+
+  @media (min-width: 900px) {
+    .booking__grid {
+      grid-template-columns: 1fr 1.2fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .booking__card {
+      padding: 32px;
+    }
+  }
+</style>

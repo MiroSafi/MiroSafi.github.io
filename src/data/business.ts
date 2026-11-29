@@ -44,22 +44,21 @@ export const services = [
   { title: "Rollstuhltaxi", description: "Barrierefreie Fahrten für Rollstuhlfahrer." },
 ] as const;
 
-export const prices = [
-  {
-    title: "Tarif Kassel",
-    details: [
-      "Grundgebühr: 4,00 €",
-      "Kilometerpreis: 2,10 €",
-      "Wartezeit: 36,00 € / Stunde",
-      "Zuschlag Großraumtaxi: 6,00 €",
-    ],
-  },
-  { title: "Tarif außerhalb Kassel", details: ["Bis zu 20 % Rabatt"] },
+// Kassel tariff shown as tiles.
+export const tariff = [
+  { label: "Grundgebühr", value: "4,00 €" },
+  { label: "pro Kilometer", value: "2,10 €" },
+  { label: "Wartezeit pro Stunde", value: "36,00 €" },
+  { label: "Zuschlag Großraumtaxi", value: "6,00 €" },
+] as const;
+
+export const priceNotes = [
+  { title: "Außerhalb von Kassel", text: "Bis zu 20 % Rabatt auf Fahrten außerhalb des Stadtgebiets." },
+  { title: "Flughafentransfer", text: "Feste Preise auf Anfrage, 24/7 verfügbar." },
   {
     title: "Krankenfahrten",
-    details: ["Abrechnung direkt mit Ihrer Krankenkasse bei Genehmigung", "Es gilt die gesetzliche Zuzahlung"],
+    text: "Mit Genehmigung rechnen wir direkt mit Ihrer Krankenkasse ab. Es gilt die gesetzliche Zuzahlung.",
   },
-  { title: "Flughafentransfers", details: ["Feste Preise auf Anfrage", "24/7 Verfügbarkeit"] },
 ] as const;
 
 // EmailJS (booking form). These are public browser keys, not secrets.

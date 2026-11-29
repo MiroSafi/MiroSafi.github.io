@@ -1,64 +1,157 @@
 ---
+import Icon from "./Icon.astro";
 import { business } from "../data/business";
+
+const reasons = [
+  "Schnell, pünktlich und zuverlässig",
+  "Faire und transparente Preise",
+  "Krankenfahrten mit Abrechnung über die Krankenkasse",
+  "Flughafentransfer zu allen deutschen Flughäfen",
+  "Komfortable und gepflegte Fahrzeuge",
+  "Europaweiter Service, auch über Grenzen hinaus",
+];
 ---
 
-<section id="about" class="section about">
-  <h2 class="section__title">Über uns</h2>
-  <div class="bubble">
-    <h2>Taxikules – Ihr zuverlässiges Taxi in Kassel!</h2>
-    <p>
-      Willkommen bei <strong>{business.brand}</strong>! Wir bieten schnelle, zuverlässige und preiswerte
-      Taxifahrten in Kassel und Umgebung – <strong>24/7 für Sie im Einsatz.</strong>
-    </p>
+<section id="ueber-uns" class="section">
+  <div class="wrap about">
+    <div class="about__text">
+      <div class="section__head">
+        <span class="eyebrow">Über uns</span>
+        <h2 class="section__title">Ihr zuverlässiges Taxi in Kassel</h2>
+        <p class="section__lead">
+          Bei {business.brand} bekommen Sie schnelle, zuverlässige und preiswerte Taxifahrten in Kassel und Umgebung,
+          24 Stunden am Tag, 7 Tage die Woche.
+        </p>
+      </div>
 
-    <h3>Warum Taxikules?</h3>
-    <ul>
-      <li>Schnell, pünktlich und zuverlässig</li>
-      <li>Faire und transparente Preise – keine versteckten Kosten</li>
-      <li>Krankenfahrten mit Abrechnung über die Krankenkasse</li>
-      <li>Bequemer Flughafentransfer zu allen deutschen Flughäfen</li>
-      <li>Komfortable und gepflegte Fahrzeuge für jede Fahrt</li>
-      <li>Europaweiter Service – wir fahren Sie auch über Grenzen hinaus</li>
-    </ul>
+      <h3 class="about__subtitle">Warum Taxikules?</h3>
+      <ul class="about__reasons">
+        {reasons.map((r) => (
+          <li>
+            <Icon name="check" />
+            {r}
+          </li>
+        ))}
+      </ul>
 
-    <h3>Die Taxikules-App kommt</h3>
-    <p>
-      Bald noch einfacher: Mit der <strong>Taxikules-App</strong> bestellen Sie Ihr Taxi mit wenigen Klicks.
-    </p>
-    <p><strong>Exklusiv in unseren Taxis:</strong></p>
-    <ul>
-      <li>Musik und Innenbeleuchtung per iPad steuern</li>
-      <li>Premium-Fahrer mit Tourguide-Kenntnissen</li>
-    </ul>
+      <p class="about__extra">
+        Exklusiv in unseren Taxis: Musik und Innenbeleuchtung per iPad steuern, und Premium-Fahrer mit
+        Tourguide-Kenntnissen.
+      </p>
+    </div>
 
-    <h3>Jetzt Taxi bestellen!</h3>
-    <p>Taxikules wächst weiter – bald auch in Berlin, Frankfurt, Paris und Wien!</p>
-    <p>
-      <strong>Jetzt anrufen und Fahrt sichern: <a href={business.phone.href}>{business.phone.display}</a></strong>
-    </p>
+    <aside class="about__aside">
+      <div class="app-card">
+        <span class="eyebrow app-card__eyebrow">Demnächst</span>
+        <h3 class="app-card__title">Die Taxikules-App kommt</h3>
+        <p>Bald bestellen Sie Ihr Taxi mit wenigen Klicks direkt über die Taxikules-App.</p>
+      </div>
 
-    <a class="about__link" href="https://www.kassel.de/" target="_blank" rel="noopener">Mehr über Kassel erfahren</a>
+      <div class="cities card">
+        <h3>Taxikules wächst</h3>
+        <p>Bald auch in weiteren Städten:</p>
+        <ul class="cities__list">
+          <li class="chip">Berlin</li>
+          <li class="chip">Frankfurt</li>
+          <li class="chip">Paris</li>
+          <li class="chip">Wien</li>
+        </ul>
+      </div>
+    </aside>
   </div>
 </section>
 
 <style>
   .about {
-    background: var(--color-surface);
+    display: grid;
+    gap: 28px;
   }
 
-  .about a {
-    color: var(--color-on-accent);
+  .about__subtitle {
+    margin-bottom: 10px;
   }
 
-  .about__link {
-    display: block;
+  .about__reasons {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .about__reasons li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .about__reasons :global(svg) {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    color: var(--color-accent);
+  }
+
+  .about__extra {
     margin-top: 20px;
-    padding: 12px 20px;
-    background: #000;
-    color: var(--color-accent) !important;
-    text-align: center;
-    text-decoration: none;
-    font-weight: 700;
-    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+  }
+
+  .about__aside {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+
+  .app-card {
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .app-card__eyebrow {
+    color: var(--color-on-dark-muted);
+  }
+
+  .app-card__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.7rem;
+    line-height: 1.15;
+  }
+
+  .app-card p {
+    color: var(--color-on-dark-muted);
+  }
+
+  .cities {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cities p {
+    color: var(--color-muted);
+  }
+
+  .cities__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  @media (min-width: 900px) {
+    .about {
+      grid-template-columns: 1.3fr 1fr;
+      gap: 56px;
+    }
   }
 </style>

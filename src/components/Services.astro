@@ -2,42 +2,58 @@
 import { services } from "../data/business";
 ---
 
-<section id="services" class="section services">
-  <h2 class="section__title">Unsere Dienstleistungen</h2>
-  <ul class="card-grid container services__list">
-    {services.map((s) => (
-      <li class="services__card">
-        <h3>{s.title}</h3>
-        <p>{s.description}</p>
-      </li>
-    ))}
-  </ul>
+<section id="leistungen" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">Leistungen</span>
+      <h2 class="section__title">Wohin darf es gehen?</h2>
+      <p class="section__lead">Vom kurzen Weg in der Stadt bis zur Fahrt zum Flughafen: Wir bringen Sie sicher ans Ziel.</p>
+    </div>
+
+    <ul class="services card">
+      {services.map((s) => (
+        <li class="services__item">
+          <h3>{s.title}</h3>
+          <p>{s.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>
 
 <style>
   .services {
-    background: var(--color-surface);
-  }
-
-  .services__list {
     list-style: none;
-    margin: 0;
-    padding: 0;
+    padding: 4px 20px;
+    display: grid;
   }
 
-  .services__card {
-    background: var(--color-card);
-    padding: 20px;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow);
+  .services__item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-line-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
 
-  .services__card h3 {
-    font-size: 1.4rem;
-    margin-bottom: 8px;
+  .services__item:last-child {
+    border-bottom: none;
   }
 
-  .services__card p {
-    color: var(--color-text);
+  .services__item p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 700px) {
+    .services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 40px;
+      padding: 8px 32px;
+    }
+
+    .services__item:nth-last-child(2):nth-child(odd) {
+      border-bottom: none;
+    }
   }
 </style>
