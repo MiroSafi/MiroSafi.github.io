@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { services } from "../data/business";
 ---
 
@@ -7,14 +8,29 @@ import { services } from "../data/business";
     <div class="section__head">
       <span class="eyebrow">Leistungen</span>
       <h2 class="section__title">Wohin darf es gehen?</h2>
-      <p class="section__lead">Vom kurzen Weg in der Stadt bis zur Fahrt zum Flughafen: Wir bringen Sie sicher ans Ziel.</p>
+      <p class="section__lead">
+        Ob zum Arzt, zum Flughafen oder einfach nach Hause: Wir bringen Sie sicher ans Ziel, in Kassel und weit darüber
+        hinaus.
+      </p>
     </div>
 
     <ul class="services card">
       {services.map((s) => (
         <li class="services__item">
-          <h3>{s.title}</h3>
-          <p>{s.description}</p>
+          {s.slug ? (
+            <a class="services__link" href={`/leistungen/${s.slug}`}>
+              <h3>
+                {s.title}
+                <Icon name="arrow" />
+              </h3>
+              <p>{s.description}</p>
+            </a>
+          ) : (
+            <>
+              <h3>{s.title}</h3>
+              <p>{s.description}</p>
+            </>
+          )}
         </li>
       ))}
     </ul>
@@ -38,6 +54,36 @@ import { services } from "../data/business";
 
   .services__item:last-child {
     border-bottom: none;
+  }
+
+  .services__link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .services__link h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-accent);
+  }
+
+  .services__link :global(svg) {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.15s;
+  }
+
+  .services__link:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .services__link:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .services__item p {

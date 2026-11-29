@@ -1,0 +1,307 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Booking from "../../components/Booking.astro";
+import { business } from "../../data/business";
+import { servicePages, type ServicePage } from "../../data/servicePages";
+
+export function getStaticPaths() {
+  return servicePages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: ServicePage };
+const others = servicePages.filter((p) => p.slug !== page.slug);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+
+const faqData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: page.faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const breadcrumbData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Startseite", item: business.url + "/" },
+    { "@type": "ListItem", position: 2, name: "Leistungen", item: business.url + "/#leistungen" },
+    { "@type": "ListItem", position: 3, name: page.name, item: url },
+  ],
+};
+---
+
+<Base title={page.metaTitle} description={page.metaDescription}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqData)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />
+
+  <section class="svc-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brotkrümelnavigation">
+        <a href="/">Startseite</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#leistungen">Leistungen</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{page.name}</span>
+      </nav>
+      <span class="eyebrow">{page.eyebrow}</span>
+      <h1 class="svc-hero__title">{page.title}</h1>
+      <p class="svc-hero__lead">{page.lead}</p>
+      <div class="svc-hero__actions">
+        <a class="button button--dark" href={business.phone.href}>
+          <Icon name="phone" />
+          Anrufen
+        </a>
+        <a class="button button--accent" href="#buchen">
+          <Icon name="calendar" />
+          Reservieren
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section svc-section" aria-labelledby="vorteile">
+    <div class="wrap">
+      <h2 id="vorteile" class="section__title svc-section__title">Darauf können Sie sich verlassen</h2>
+      <ul class="highlights">
+        {page.highlights.map((h) => (
+          <li class="highlights__item card">
+            <Icon name="check" />
+            <h3>{h.title}</h3>
+            <p>{h.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section svc-section svc-section--deep" aria-labelledby="ablauf">
+    <div class="wrap svc-split">
+      <div>
+        <h2 id="ablauf" class="section__title svc-section__title">So einfach geht's</h2>
+        <ol class="steps">
+          {page.steps.map((s) => <li>{s}</li>)}
+        </ol>
+      </div>
+      <div>
+        <h2 id="faq" class="section__title svc-section__title">Häufige Fragen</h2>
+        <div class="faq">
+          {page.faq.map((f) => (
+            <details class="faq__item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Booking note={page.bookingNote} />
+
+  <section class="section svc-section" aria-labelledby="mehr">
+    <div class="wrap">
+      <h2 id="mehr" class="section__title svc-section__title">Weitere Leistungen</h2>
+      <ul class="others">
+        {others.map((o) => (
+          <li>
+            <a class="others__link card" href={`/leistungen/${o.slug}`}>
+              <span>{o.name}</span>
+              <Icon name="arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .svc-hero {
+    padding-block: 24px 40px;
+  }
+
+  .svc-hero .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    margin-bottom: 8px;
+  }
+
+  .crumbs a {
+    color: var(--color-muted);
+  }
+
+  .svc-hero__title {
+    font-size: clamp(2.2rem, 9vw, 3.6rem);
+  }
+
+  .svc-hero__lead {
+    font-size: 1.1rem;
+    color: var(--color-muted);
+    max-width: 40rem;
+  }
+
+  .svc-hero__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 6px;
+    max-width: 420px;
+  }
+
+  .svc-section {
+    padding-block: 48px;
+  }
+
+  .svc-section--deep {
+    background: var(--color-bg-deep);
+  }
+
+  .svc-section__title {
+    font-size: clamp(1.7rem, 5vw, 2.3rem);
+    margin-bottom: 20px;
+  }
+
+  .highlights {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .highlights__item {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .highlights__item :global(svg) {
+    width: 22px;
+    height: 22px;
+    color: var(--color-accent);
+  }
+
+  .highlights__item p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  .svc-split {
+    display: grid;
+    gap: 40px;
+  }
+
+  .steps {
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 14px;
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+    font-weight: 700;
+  }
+
+  .faq {
+    display: grid;
+    gap: 10px;
+  }
+
+  .faq__item {
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    padding: 0 18px;
+  }
+
+  .faq__item summary {
+    cursor: pointer;
+    padding: 16px 0;
+    font-weight: 700;
+    list-style-position: outside;
+  }
+
+  .faq__item p {
+    padding-bottom: 16px;
+    color: var(--color-muted);
+  }
+
+  .others {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .others__link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    min-height: 56px;
+    color: var(--color-ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .others__link :global(svg) {
+    width: 20px;
+    height: 20px;
+    color: var(--color-accent);
+  }
+
+  @media (min-width: 700px) {
+    .highlights {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .others {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .svc-hero {
+      padding-block: 56px 64px;
+    }
+
+    .svc-section {
+      padding-block: 72px;
+    }
+
+    .svc-split {
+      grid-template-columns: 1fr 1.2fr;
+      gap: 56px;
+    }
+  }
+</style>
