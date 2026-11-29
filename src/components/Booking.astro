@@ -1,6 +1,13 @@
 ---
 import Icon from "./Icon.astro";
 import { business, emailjs } from "../data/business";
+
+interface Props {
+  /** Pre-filled text for the message field, e.g. on a service page. */
+  note?: string;
+}
+
+const { note = "" } = Astro.props;
 ---
 
 <section id="buchen" class="section booking">
@@ -72,14 +79,14 @@ import { business, emailjs } from "../data/business";
           </div>
           <div class="field field--full">
             <label for="message">Nachricht</label>
-            <textarea id="message" name="message" rows="3" placeholder="z. B. viel Gepäck, Kindersitz, Rollstuhl"></textarea>
+            <textarea id="message" name="message" rows="3" placeholder="z. B. viel Gepäck, Kindersitz, Rollstuhl">{note}</textarea>
           </div>
         </fieldset>
 
         <label class="form__consent">
           <input type="checkbox" name="consent" required />
           <span>
-            Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der
+            Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der{" "}
             <a href="/datenschutz">Datenschutzerklärung</a>. *
           </span>
         </label>

@@ -1,0 +1,164 @@
+---
+// Asks before loading Google Tag Manager (and with it Google Analytics 4).
+// Nothing from Google is loaded until the visitor clicks "Akzeptieren".
+// The choice itself is kept in localStorage (no cookie) so the banner stays away.
+// Any element with [data-consent-open] reopens the banner, e.g. the footer link.
+const GTM_ID = "GTM-MH75LJKT";
+---
+
+<div class="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden data-gtm={GTM_ID}>
+  <div class="consent__inner">
+    <p id="consent-title" class="consent__title">Dürfen wir messen, wie unsere Website genutzt wird?</p>
+    <p id="consent-text" class="consent__text">
+      Mit Ihrer Zustimmung nutzen wir Google Analytics, um zu sehen, welche Seiten gelesen werden. Dabei werden
+      Cookies gesetzt und Daten an Google übermittelt, auch in die USA. Ohne Zustimmung funktioniert die Website genauso.
+      Mehr in der <a href="/datenschutz#analyse">Datenschutzerklärung</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="button button--ghost" data-consent="denied">Ablehnen</button>
+      <button type="button" class="button button--dark" data-consent="granted">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KEY = "taxikules-consent";
+  const banner = document.querySelector<HTMLDivElement>(".consent");
+  const gtmId = banner?.dataset.gtm;
+
+  function readChoice(): string | null {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function saveChoice(value: "granted" | "denied") {
+    try {
+      localStorage.setItem(KEY, value);
+    } catch {
+      /* private mode: ask again next time */
+    }
+  }
+
+  function loadTagManager() {
+    if (!gtmId || (window as any).__gtmLoaded) return;
+    (window as any).__gtmLoaded = true;
+    const w = window as any;
+    w.dataLayer = w.dataLayer || [];
+    function gtag(..._args: unknown[]) {
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer.push(arguments);
+    }
+    // Consent Mode v2: analytics only, never advertising.
+    gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+    document.head.appendChild(s);
+  }
+
+  function removeAnalyticsCookies() {
+    document.cookie.split(";").forEach((c) => {
+      const name = c.split("=")[0].trim();
+      if (name.startsWith("_ga") || name.startsWith("_gid")) {
+        const expire = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+        document.cookie = expire;
+        document.cookie = `${expire}; domain=.${location.hostname}`;
+      }
+    });
+  }
+
+  function show() {
+    if (!banner) return;
+    banner.hidden = false;
+  }
+
+  banner?.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((button) =>
+    button.addEventListener("click", () => {
+      const value = button.dataset.consent === "granted" ? "granted" : "denied";
+      const before = readChoice();
+      saveChoice(value);
+      banner.hidden = true;
+      if (value === "granted") {
+        loadTagManager();
+      } else {
+        removeAnalyticsCookies();
+        // Tag Manager can't be unloaded; a reload makes sure it is gone.
+        if (before === "granted") location.reload();
+      }
+    }),
+  );
+
+  document.querySelectorAll("[data-consent-open]").forEach((el) =>
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      show();
+    }),
+  );
+
+  const choice = readChoice();
+  if (choice === "granted") loadTagManager();
+  else if (choice !== "denied") show();
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    z-index: 1500;
+    left: 12px;
+    right: 12px;
+    bottom: calc(var(--bar-height) + 12px);
+    max-width: 520px;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-md);
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent__inner {
+    padding: 18px 18px 16px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .consent__title {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .consent__text {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+
+  .consent__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .consent__actions .button {
+    min-height: 48px;
+  }
+
+  @media (min-width: 900px) {
+    .consent {
+      left: auto;
+      right: 24px;
+      bottom: 24px;
+    }
+  }
+</style>

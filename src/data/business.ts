@@ -31,18 +31,49 @@ export const business = {
   openingHours: "24/7",
 } as const;
 
-export const services = [
-  { title: "Gruppenfahrten", description: "Ideal für Gruppenreisen mit maximalem Komfort." },
-  { title: "Großraumtaxi", description: "Geräumige Taxis für größere Gruppen oder viel Gepäck." },
-  { title: "Flughafentransfer", description: "Pünktlich und zuverlässig zu allen deutschen Flughäfen." },
-  { title: "24/7 Service", description: "Rund um die Uhr für Sie im Einsatz." },
-  { title: "Kartenzahlung", description: "Bequem und sicher per Karte bezahlen." },
-  { title: "Stadtrundfahrten", description: "Entdecken Sie Kassel mit unseren ortskundigen Fahrern." },
-  { title: "Geschäftsreisen", description: "Professionelle Fahrten für Ihre geschäftlichen Termine." },
-  { title: "Krankenfahrten", description: "Zuverlässige Fahrten zu Arzt, Klinik und Therapie." },
-  { title: "Kurierfahrten", description: "Schneller und sicherer Kurierdienst." },
-  { title: "Rollstuhltaxi", description: "Barrierefreie Fahrten für Rollstuhlfahrer." },
-] as const;
+export const services: { title: string; description: string; slug?: string }[] = [
+  {
+    title: "Krankenfahrten",
+    slug: "krankenfahrten",
+    description: "Zu Arzt, Klinik, Dialyse und Reha. Mit Verordnung rechnen wir direkt mit der Krankenkasse ab.",
+  },
+  {
+    title: "Flughafentransfer",
+    slug: "flughafentransfer",
+    description: "Zu allen deutschen Flughäfen, zum Festpreis und auch mitten in der Nacht.",
+  },
+  {
+    title: "Rollstuhltaxi",
+    slug: "rollstuhl-und-grossraumtaxi",
+    description: "Barrierefrei unterwegs, mit Hilfe beim Ein- und Aussteigen.",
+  },
+  {
+    title: "Großraumtaxi und Gruppen",
+    slug: "rollstuhl-und-grossraumtaxi",
+    description: "Für Familien, Vereine, Feiern und alle, die viel Gepäck dabeihaben.",
+  },
+  {
+    title: "Kurierfahrten",
+    slug: "kurierfahrten",
+    description: "Dokumente, Schlüssel und Pakete direkt von A nach B, ohne Umweg.",
+  },
+  {
+    title: "Geschäftsfahrten",
+    description: "Pünktlich zum Termin, zur Messe oder zum Bahnhof Kassel-Wilhelmshöhe.",
+  },
+  {
+    title: "Stadtrundfahrten",
+    description: "Kassel entdecken, vom Herkules bis zur Innenstadt, mit Fahrern, die sich hier auskennen.",
+  },
+  {
+    title: "Rund um die Uhr",
+    description: "Tag und Nacht, auch an Wochenenden und Feiertagen.",
+  },
+  {
+    title: "Bar oder mit Karte",
+    description: "Bezahlen Sie so, wie es Ihnen am liebsten ist.",
+  },
+];
 
 // Kassel tariff shown as tiles.
 export const tariff = [
@@ -53,11 +84,11 @@ export const tariff = [
 ] as const;
 
 export const priceNotes = [
-  { title: "Außerhalb von Kassel", text: "Bis zu 20 % Rabatt auf Fahrten außerhalb des Stadtgebiets." },
-  { title: "Flughafentransfer", text: "Feste Preise auf Anfrage, 24/7 verfügbar." },
+  { title: "Fahrten außerhalb von Kassel", text: "Für Fahrten über das Stadtgebiet hinaus bekommen Sie bis zu 20 % Rabatt." },
+  { title: "Flughafentransfer", text: "Festpreis auf Anfrage, rund um die Uhr. Den Preis kennen Sie vor der Fahrt." },
   {
     title: "Krankenfahrten",
-    text: "Mit Genehmigung rechnen wir direkt mit Ihrer Krankenkasse ab. Es gilt die gesetzliche Zuzahlung.",
+    text: "Mit Verordnung rechnen wir direkt mit Ihrer Krankenkasse ab. Sie zahlen nur die gesetzliche Zuzahlung.",
   },
 ] as const;
 
