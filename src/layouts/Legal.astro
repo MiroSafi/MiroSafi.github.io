@@ -1,0 +1,46 @@
+---
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+---
+
+<Base title={`${title} – Taxikules`} description={description} noindex={noindex}>
+  <section class="section legal">
+    <article class="bubble">
+      <h1 class="legal__title">{title}</h1>
+      <slot />
+    </article>
+  </section>
+</Base>
+
+<style>
+  .legal {
+    padding-top: calc(var(--header-height) + 32px);
+    background: var(--color-surface);
+    min-height: 80vh;
+  }
+
+  .legal__title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .legal :global(a) {
+    color: var(--color-on-accent);
+  }
+
+  .legal :global(h2) {
+    font-size: 1.4rem;
+  }
+
+  .legal :global(h3) {
+    font-size: 1.1rem;
+  }
+</style>

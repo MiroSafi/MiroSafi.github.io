@@ -1,0 +1,56 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { business } from "../data/business";
+---
+
+<Legal title="Impressum" description="Impressum von Taxikules – Taxi Kassel 1a.">
+  <p><strong>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz):</strong></p>
+  <p>
+    {business.owner}<br />
+    {business.brand}<br />
+    {business.address.street}<br />
+    {business.address.postalCode} {business.address.city}<br />
+    Deutschland
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    Telefon: <a href={business.phone.href}>{business.phone.international}</a><br />
+    E-Mail: <a href={`mailto:${business.email}`}>{business.email}</a>
+  </p>
+
+  <h2>Umsatzsteuer-ID</h2>
+  <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: {business.vatId}</p>
+
+  {/* Shown once business.supervisoryAuthority is filled in (licensing authority under the PBefG + Konzessionsnummer). */}
+  {
+    business.supervisoryAuthority && (
+      <>
+        <h2>Aufsichtsbehörde</h2>
+        <p set:html={business.supervisoryAuthority} />
+      </>
+    )
+  }
+
+  <h2>Haftung für Inhalte</h2>
+  <p>
+    Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.
+    Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach
+    Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+  </p>
+
+  <h2>Haftung für Links</h2>
+  <p>
+    Unsere Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb
+    können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets
+    der jeweilige Anbieter oder Betreiber verantwortlich.
+  </p>
+
+  <h2>Urheberrecht</h2>
+  <p>
+    Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen
+    Urheberrecht.
+  </p>
+
+  <p>Informationen zum Datenschutz finden Sie in unserer <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+</Legal>

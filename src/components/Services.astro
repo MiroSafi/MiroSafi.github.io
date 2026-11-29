@@ -1,0 +1,43 @@
+---
+import { services } from "../data/business";
+---
+
+<section id="services" class="section services">
+  <h2 class="section__title">Unsere Dienstleistungen</h2>
+  <ul class="card-grid container services__list">
+    {services.map((s) => (
+      <li class="services__card">
+        <h3>{s.title}</h3>
+        <p>{s.description}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .services {
+    background: var(--color-surface);
+  }
+
+  .services__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .services__card {
+    background: var(--color-card);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow);
+  }
+
+  .services__card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+  }
+
+  .services__card p {
+    color: var(--color-text);
+  }
+</style>
