@@ -22,15 +22,13 @@ import { business } from "../data/business";
   <h2>Umsatzsteuer-ID</h2>
   <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: {business.vatId}</p>
 
-  <h2>Aufsichtsbehörde</h2>
+  {/* Shown once business.supervisoryAuthority is filled in (licensing authority under the PBefG + Konzessionsnummer). */}
   {
-    business.supervisoryAuthority ? (
-      <p set:html={business.supervisoryAuthority} />
-    ) : (
-      <p class="todo">
-        Wird ergänzt: zuständige Genehmigungsbehörde nach dem Personenbeförderungsgesetz (Name, Anschrift, Website)
-        und Konzessionsnummer.
-      </p>
+    business.supervisoryAuthority && (
+      <>
+        <h2>Aufsichtsbehörde</h2>
+        <p set:html={business.supervisoryAuthority} />
+      </>
     )
   }
 
