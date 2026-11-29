@@ -1,0 +1,155 @@
+/* Design tokens. Sprint 1 keeps the current black-and-yellow look;
+   Sprint 2 replaces these values with the new style direction. */
+:root {
+  --color-bg: #1a1a1a;
+  --color-surface: #222;
+  --color-surface-2: #2e2e2e;
+  --color-card: #333;
+  --color-card-2: #444;
+  --color-accent: #ffd700;
+  --color-on-accent: #000;
+  --color-text: #fff;
+  --color-muted: #bbb;
+  --color-whatsapp: #25d366;
+
+  --font-body: "Roboto", system-ui, sans-serif;
+
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  --header-height: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+.section {
+  padding: 64px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--color-accent);
+}
+
+.section__title {
+  font-size: clamp(2rem, 6vw, 2.5rem);
+  margin-bottom: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.bubble {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: clamp(24px, 6vw, 40px);
+  border-radius: var(--radius-lg);
+  max-width: 800px;
+  width: 100%;
+  box-shadow: var(--shadow);
+  text-align: left;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.bubble h2,
+.bubble h3 {
+  margin: 1.2em 0 0.4em;
+}
+
+.bubble h2:first-child {
+  margin-top: 0;
+}
+
+.bubble ul {
+  padding-left: 1.2em;
+  margin: 0.4em 0;
+}
+
+.bubble p {
+  margin: 0.5em 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.todo {
+  background: #ffe08a;
+  outline: 2px dashed #b00020;
+  padding: 2px 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

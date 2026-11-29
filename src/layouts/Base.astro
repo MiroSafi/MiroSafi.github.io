@@ -1,0 +1,88 @@
+---
+import "@fontsource/roboto/400.css";
+import "@fontsource/roboto/700.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { business } from "../data/business";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = "Taxi Kassel 1a – Taxikules | Taxi in Kassel, 24/7",
+  description = "Taxikules – Ihr Taxi in Kassel, rund um die Uhr. Flughafentransfer, Krankenfahrten, Großraum- und Rollstuhltaxi. Jetzt anrufen: 0561 43083015.",
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("/media/hero-poster.jpg", Astro.site).href;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "TaxiService",
+  name: business.name,
+  alternateName: "Taxi Kassel 1a",
+  url: business.url,
+  telephone: business.phone.international,
+  email: business.email,
+  image: ogImage,
+  areaServed: { "@type": "City", name: "Kassel" },
+  sameAs: [business.instagram],
+  provider: {
+    "@type": "LocalBusiness",
+    name: business.brand,
+    telephone: business.phone.international,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: business.address.street,
+      postalCode: business.address.postalCode,
+      addressLocality: business.address.city,
+      addressRegion: business.address.region,
+      addressCountry: business.address.country,
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
+  },
+};
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#1a1a1a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

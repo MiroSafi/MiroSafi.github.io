@@ -1,0 +1,64 @@
+---
+import { business } from "../data/business";
+---
+
+<section id="about" class="section about">
+  <h2 class="section__title">Über uns</h2>
+  <div class="bubble">
+    <h2>Taxikules – Ihr zuverlässiges Taxi in Kassel!</h2>
+    <p>
+      Willkommen bei <strong>{business.brand}</strong>! Wir bieten schnelle, zuverlässige und preiswerte
+      Taxifahrten in Kassel und Umgebung – <strong>24/7 für Sie im Einsatz.</strong>
+    </p>
+
+    <h3>Warum Taxikules?</h3>
+    <ul>
+      <li>Schnell, pünktlich und zuverlässig</li>
+      <li>Faire und transparente Preise – keine versteckten Kosten</li>
+      <li>Krankenfahrten mit Abrechnung über die Krankenkasse</li>
+      <li>Bequemer Flughafentransfer zu allen deutschen Flughäfen</li>
+      <li>Komfortable und gepflegte Fahrzeuge für jede Fahrt</li>
+      <li>Europaweiter Service – wir fahren Sie auch über Grenzen hinaus</li>
+    </ul>
+
+    <h3>Die Taxikules-App kommt</h3>
+    <p>
+      Bald noch einfacher: Mit der <strong>Taxikules-App</strong> bestellen Sie Ihr Taxi mit wenigen Klicks.
+    </p>
+    <p><strong>Exklusiv in unseren Taxis:</strong></p>
+    <ul>
+      <li>Musik und Innenbeleuchtung per iPad steuern</li>
+      <li>Premium-Fahrer mit Tourguide-Kenntnissen</li>
+    </ul>
+
+    <h3>Jetzt Taxi bestellen!</h3>
+    <p>Taxikules wächst weiter – bald auch in Berlin, Frankfurt, Paris und Wien!</p>
+    <p>
+      <strong>Jetzt anrufen und Fahrt sichern: <a href={business.phone.href}>{business.phone.display}</a></strong>
+    </p>
+
+    <a class="about__link" href="https://www.kassel.de/" target="_blank" rel="noopener">Mehr über Kassel erfahren</a>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--color-surface);
+  }
+
+  .about a {
+    color: var(--color-on-accent);
+  }
+
+  .about__link {
+    display: block;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #000;
+    color: var(--color-accent) !important;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+  }
+</style>

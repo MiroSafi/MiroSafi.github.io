@@ -1,0 +1,9 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { business } from "../data/business";
+---
+
+<Legal title="Seite nicht gefunden" description="Diese Seite gibt es nicht." noindex>
+  <p>Diese Seite gibt es leider nicht (mehr).</p>
+  <p><a href="/">Zur Startseite</a> oder direkt anrufen: <a href={business.phone.href}>{business.phone.display}</a></p>
+</Legal>
