@@ -1,14 +1,18 @@
 ---
-import { Picture } from "astro:assets";
 import Icon from "./Icon.astro";
 import { business } from "../data/business";
-import { photos } from "../data/photos";
 ---
 
 <section class="hero">
-  <div class="wrap hero__grid">
+  <div class="hero__bg" aria-hidden="true">
+    <video autoplay loop muted playsinline preload="metadata" poster="/media/hero-poster.jpg">
+      <source src="/media/hero.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <div class="wrap hero__inner">
     <div class="hero__text">
-      <span class="eyebrow">Taxi in Kassel · 24/7</span>
+      <span class="eyebrow hero__eyebrow">Taxi in Kassel · 24/7</span>
       <h1 class="hero__title">Taxi in Kassel, wann immer Sie es brauchen.</h1>
       <p class="hero__lead">
         Pünktlich, fair und komfortabel. Ob Stadtfahrt, Flughafen oder Arzttermin: Wir sind rund um die Uhr für Sie
@@ -16,7 +20,7 @@ import { photos } from "../data/photos";
       </p>
 
       <div class="hero__actions">
-        <a class="button button--dark" href={business.phone.href}>
+        <a class="button hero__call" href={business.phone.href}>
           <Icon name="phone" />
           Anrufen
         </a>
@@ -34,54 +38,82 @@ import { photos } from "../data/photos";
       </p>
 
       <ul class="hero__chips" aria-label="Auf einen Blick">
-        <li class="chip"><Icon name="check" class="chip__icon" />24/7 erreichbar</li>
-        <li class="chip"><Icon name="check" class="chip__icon" />Kartenzahlung</li>
-        <li class="chip"><Icon name="check" class="chip__icon" />Krankenfahrten</li>
-        <li class="chip"><Icon name="check" class="chip__icon" />Flughafentransfer</li>
+        <li class="chip hero__chip"><Icon name="check" class="chip__icon" />24/7 erreichbar</li>
+        <li class="chip hero__chip"><Icon name="check" class="chip__icon" />Kartenzahlung</li>
+        <li class="chip hero__chip"><Icon name="check" class="chip__icon" />Krankenfahrten</li>
+        <li class="chip hero__chip"><Icon name="check" class="chip__icon" />Flughafentransfer</li>
       </ul>
     </div>
 
-    <figure class="hero__media">
-      <Picture
-        src={photos.herkules.src}
-        alt={photos.herkules.alt}
-        formats={["avif", "webp"]}
-        widths={[480, 720, 960, 1280]}
-        sizes="(min-width: 900px) 520px, calc(100vw - 40px)"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <figcaption class="hero__badge">
-        <Icon name="pin" />
-        Kassel und Umgebung
-      </figcaption>
-    </figure>
+    <p class="hero__badge">
+      <Icon name="pin" />
+      Kassel und Umgebung
+    </p>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block: 28px 48px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #0d0d0c;
+    color: var(--color-on-dark);
+    min-height: min(82svh, 760px);
+    display: flex;
+    align-items: flex-end;
   }
 
-  .hero__grid {
-    display: grid;
-    gap: 28px;
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero__bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Darken the photo where the text sits so it stays readable. */
+  .hero__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(13, 13, 12, 0.94) 0%,
+      rgba(13, 13, 12, 0.78) 45%,
+      rgba(13, 13, 12, 0.25) 80%,
+      rgba(13, 13, 12, 0.1) 100%
+    );
+  }
+
+  .hero__inner {
+    position: relative;
+    padding-block: 140px 32px;
   }
 
   .hero__text {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    max-width: 640px;
+  }
+
+  .hero__eyebrow {
+    color: #c9d6ea;
   }
 
   .hero__title {
-    font-size: clamp(2.4rem, 10vw, 4rem);
+    font-size: clamp(2.4rem, 10vw, 4.2rem);
+    color: #fff;
   }
 
   .hero__lead {
     font-size: 1.1rem;
-    color: var(--color-muted);
+    color: var(--color-on-dark);
     max-width: 34rem;
   }
 
@@ -92,13 +124,23 @@ import { photos } from "../data/photos";
     margin-top: 4px;
   }
 
+  .hero__call {
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  .hero__call:hover {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
   .hero__direct {
-    color: var(--color-muted);
+    color: var(--color-on-dark-muted);
     font-size: 0.95rem;
   }
 
   .hero__direct a {
-    color: var(--color-ink);
+    color: #fff;
     font-weight: 700;
   }
 
@@ -110,44 +152,31 @@ import { photos } from "../data/photos";
     gap: 8px;
   }
 
+  .hero__chip {
+    background: rgba(245, 239, 227, 0.14);
+    color: var(--color-on-dark);
+    border: 1px solid rgba(245, 239, 227, 0.22);
+    backdrop-filter: blur(6px);
+  }
+
   .hero__chips :global(.chip__icon) {
     width: 14px;
     height: 14px;
-    color: var(--color-accent);
-  }
-
-  .hero__media {
-    position: relative;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    background: var(--color-ink);
-    aspect-ratio: 4 / 3;
-  }
-
-  .hero__media :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    color: #c9d6ea;
   }
 
   .hero__badge {
-    position: absolute;
-    left: 14px;
-    bottom: 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 12px;
-    border-radius: 999px;
-    background: rgba(245, 239, 227, 0.95);
-    color: var(--color-ink);
-    font-size: 0.85rem;
-    font-weight: 500;
+    display: none;
   }
 
-  .hero__badge :global(svg) {
-    width: 16px;
-    height: 16px;
+  @media (prefers-reduced-motion: reduce) {
+    .hero__bg video {
+      display: none;
+    }
+
+    .hero__bg {
+      background: url("/media/hero-poster.jpg") center / cover;
+    }
   }
 
   @media (max-width: 380px) {
@@ -158,21 +187,46 @@ import { photos } from "../data/photos";
 
   @media (min-width: 900px) {
     .hero {
-      padding-block: 64px 88px;
+      align-items: center;
+      min-height: min(88vh, 780px);
     }
 
-    .hero__grid {
-      grid-template-columns: 1.1fr 1fr;
-      align-items: center;
-      gap: 56px;
+    .hero__bg::after {
+      background: linear-gradient(
+        to right,
+        rgba(13, 13, 12, 0.9) 0%,
+        rgba(13, 13, 12, 0.7) 40%,
+        rgba(13, 13, 12, 0.2) 75%,
+        rgba(13, 13, 12, 0.05) 100%
+      );
+    }
+
+    .hero__inner {
+      padding-block: 96px;
     }
 
     .hero__actions {
       display: flex;
     }
 
-    .hero__media {
-      aspect-ratio: 4 / 5;
+    .hero__badge {
+      position: absolute;
+      right: var(--gutter);
+      bottom: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(245, 239, 227, 0.95);
+      color: var(--color-ink);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .hero__badge :global(svg) {
+      width: 16px;
+      height: 16px;
     }
   }
 </style>
