@@ -1,6 +1,15 @@
 ---
+import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
 import { business } from "../data/business";
+import { photos } from "../data/photos";
+
+const cities = [
+  { name: "Berlin", photo: photos.berlin },
+  { name: "Frankfurt", photo: photos.frankfurt },
+  { name: "Paris", photo: photos.paris },
+  { name: "Wien", photo: photos.wien },
+];
 
 const reasons = [
   "Pünktlich: Wir sind da, wenn wir es zusagen",
@@ -41,6 +50,17 @@ const reasons = [
     </div>
 
     <aside class="about__aside">
+      <figure class="about__photo">
+        <Image
+          src={photos.kasselView.src}
+          alt={photos.kasselView.alt}
+          widths={[400, 640, 960]}
+          sizes="(min-width: 900px) 440px, calc(100vw - 40px)"
+          formats={["avif", "webp"]}
+        />
+        <figcaption>Blick vom Herkules auf Kassel</figcaption>
+      </figure>
+
       <div class="app-card">
         <span class="eyebrow app-card__eyebrow">Demnächst</span>
         <h3 class="app-card__title">Die Taxikules-App kommt</h3>
@@ -51,10 +71,12 @@ const reasons = [
         <h3>Taxikules wächst</h3>
         <p>Demnächst fahren wir auch in:</p>
         <ul class="cities__list">
-          <li class="chip">Berlin</li>
-          <li class="chip">Frankfurt</li>
-          <li class="chip">Paris</li>
-          <li class="chip">Wien</li>
+          {cities.map((c) => (
+            <li class="city">
+              <Image src={c.photo.src} alt={c.photo.alt} width={320} height={220} fit="cover" format="webp" />
+              <span class="city__name">{c.name}</span>
+            </li>
+          ))}
         </ul>
       </div>
     </aside>
@@ -142,10 +164,60 @@ const reasons = [
   .cities__list {
     list-style: none;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 4px;
+    margin-top: 6px;
+  }
+
+  .city {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+    background: var(--color-bg-deep);
+  }
+
+  .city :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .city__name {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(245, 239, 227, 0.95);
+    color: var(--color-ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .about__photo {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+
+  .about__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about__photo figcaption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(245, 239, 227, 0.95);
+    font-size: 0.85rem;
+    font-weight: 500;
   }
 
   @media (min-width: 900px) {

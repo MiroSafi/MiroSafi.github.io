@@ -1,0 +1,74 @@
+[
+  {
+    "file": "herkules.jpg",
+    "use": "Startseite (Titelbild), Kurierfahrten",
+    "title": "Herkules bei Nacht.JPG",
+    "author": "Chrissi2109",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Herkules_bei_Nacht.JPG",
+    "license": "CC BY-SA 3.0 de",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  },
+  {
+    "file": "kassel-view.jpg",
+    "use": "Über uns, Krankenfahrten",
+    "title": "Kassel, Bergpark Wilhelmshöhe, Blick vom Herkules auf Kassel.jpg",
+    "author": "Dguendel",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kassel,_Bergpark_Wilhelmsh%C3%B6he,_Blick_vom_Herkules_auf_Kassel.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "file": "treppenstrasse.jpg",
+    "use": "Rollstuhl- und Großraumtaxi",
+    "title": "Kassel asv2022-02 img35 Treppenstrasse.jpg",
+    "author": "A.Savin",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kassel_asv2022-02_img35_Treppenstrasse.jpg",
+    "license": "FAL",
+    "license_url": "http://artlibre.org/licence/lal/en"
+  },
+  {
+    "file": "airport.jpg",
+    "use": "Flughafentransfer",
+    "title": "Flughafen Frankfurt, Terminal 1, Abflug.jpg",
+    "author": "Wikisaar",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Flughafen_Frankfurt,_Terminal_1,_Abflug.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "file": "berlin.jpg",
+    "use": "Städte: Berlin",
+    "title": "Berlin, Brandenburger Tor -- 2016 -- 5584.jpg",
+    "author": "Dietmar Rabich",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Berlin,_Brandenburger_Tor_--_2016_--_5584.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "file": "frankfurt.jpg",
+    "use": "Städte: Frankfurt",
+    "title": "Frankfurt Skyline 2022 bei Nacht.jpg",
+    "author": "Jörg Braukmann",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Frankfurt_Skyline_2022_bei_Nacht.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "file": "paris.jpg",
+    "use": "Städte: Paris",
+    "title": "Seine and Eiffel Tower from Tour Saint Jacques 2013-08.JPG",
+    "author": "Zinneke",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seine_and_Eiffel_Tower_from_Tour_Saint_Jacques_2013-08.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "file": "wien.jpg",
+    "use": "Städte: Wien",
+    "title": "WLM - 2020 - Stephansdom - 01.jpg",
+    "author": "Moahim",
+    "source_url": "https://commons.wikimedia.org/wiki/File:WLM_-_2020_-_Stephansdom_-_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+]

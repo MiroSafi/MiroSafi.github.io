@@ -1,15 +1,18 @@
 ---
+import { Picture } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import Booking from "../../components/Booking.astro";
 import { business } from "../../data/business";
 import { servicePages, type ServicePage } from "../../data/servicePages";
+import { photos } from "../../data/photos";
 
 export function getStaticPaths() {
   return servicePages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
 }
 
 const { page } = Astro.props as { page: ServicePage };
+const photo = photos[page.photo];
 const others = servicePages.filter((p) => p.slug !== page.slug);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 
@@ -39,27 +42,40 @@ const breadcrumbData = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />
 
   <section class="svc-hero">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Brotkrümelnavigation">
-        <a href="/">Startseite</a>
-        <span aria-hidden="true">/</span>
-        <a href="/#leistungen">Leistungen</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{page.name}</span>
-      </nav>
-      <span class="eyebrow">{page.eyebrow}</span>
-      <h1 class="svc-hero__title">{page.title}</h1>
-      <p class="svc-hero__lead">{page.lead}</p>
-      <div class="svc-hero__actions">
-        <a class="button button--dark" href={business.phone.href}>
-          <Icon name="phone" />
-          Anrufen
-        </a>
-        <a class="button button--accent" href="#buchen">
-          <Icon name="calendar" />
-          Reservieren
-        </a>
+    <div class="wrap svc-hero__grid">
+      <div class="svc-hero__text">
+        <nav class="crumbs" aria-label="Brotkrümelnavigation">
+          <a href="/">Startseite</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#leistungen">Leistungen</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{page.name}</span>
+        </nav>
+        <span class="eyebrow">{page.eyebrow}</span>
+        <h1 class="svc-hero__title">{page.title}</h1>
+        <p class="svc-hero__lead">{page.lead}</p>
+        <div class="svc-hero__actions">
+          <a class="button button--dark" href={business.phone.href}>
+            <Icon name="phone" />
+            Anrufen
+          </a>
+          <a class="button button--accent" href="#buchen">
+            <Icon name="calendar" />
+            Reservieren
+          </a>
+        </div>
       </div>
+      <figure class="svc-hero__media">
+        <Picture
+          src={photo.src}
+          alt={photo.alt}
+          formats={["avif", "webp"]}
+          widths={[480, 720, 960]}
+          sizes="(min-width: 900px) 460px, calc(100vw - 40px)"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
     </div>
   </section>
 
@@ -124,7 +140,25 @@ const breadcrumbData = {
     padding-block: 24px 40px;
   }
 
-  .svc-hero .wrap {
+  .svc-hero__grid {
+    display: grid;
+    gap: 28px;
+  }
+
+  .svc-hero__media {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--color-bg-deep);
+  }
+
+  .svc-hero__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .svc-hero__text {
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -247,7 +281,25 @@ const breadcrumbData = {
     cursor: pointer;
     padding: 16px 0;
     font-weight: 700;
-    list-style-position: outside;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary::after {
+    content: "+";
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .faq__item[open] summary::after {
+    content: "–";
   }
 
   .faq__item p {
@@ -293,6 +345,16 @@ const breadcrumbData = {
   @media (min-width: 900px) {
     .svc-hero {
       padding-block: 56px 64px;
+    }
+
+    .svc-hero__grid {
+      grid-template-columns: 1.3fr 1fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .svc-hero__media {
+      aspect-ratio: 4 / 5;
     }
 
     .svc-section {

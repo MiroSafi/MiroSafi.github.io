@@ -2,6 +2,8 @@
 // src/pages/leistungen/[slug].astro. Keep claims factual: if something is not
 // certain (prices, vehicle sizes), say "auf Anfrage" instead of guessing.
 
+import type { PhotoKey } from "./photos";
+
 export interface ServicePage {
   slug: string;
   /** Short name used in links and the breadcrumb. */
@@ -13,6 +15,8 @@ export interface ServicePage {
   eyebrow: string;
   title: string;
   lead: string;
+  /** Photo shown next to the headline (see src/data/photos.ts). */
+  photo: PhotoKey;
   /** Pre-filled text for the booking form's message field. */
   bookingNote: string;
   highlights: { title: string; text: string }[];
@@ -23,6 +27,7 @@ export interface ServicePage {
 export const servicePages: ServicePage[] = [
   {
     slug: "krankenfahrten",
+    photo: "kasselView",
     name: "Krankenfahrten",
     metaTitle: "Krankenfahrten in Kassel – Abrechnung mit der Krankenkasse | Taxikules",
     metaDescription:
@@ -77,6 +82,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "flughafentransfer",
+    photo: "airport",
     name: "Flughafentransfer",
     metaTitle: "Flughafentransfer ab Kassel – Frankfurt, Hannover, Paderborn | Taxikules",
     metaDescription:
@@ -130,6 +136,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "rollstuhl-und-grossraumtaxi",
+    photo: "treppenstrasse",
     name: "Rollstuhl- und Großraumtaxi",
     metaTitle: "Rollstuhltaxi und Großraumtaxi in Kassel | Taxikules",
     metaDescription:
@@ -179,6 +186,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "kurierfahrten",
+    photo: "herkules",
     name: "Kurierfahrten",
     metaTitle: "Kurierfahrten in Kassel – direkt und am selben Tag | Taxikules",
     metaDescription:

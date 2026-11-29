@@ -1,0 +1,31 @@
+---
+import Legal from "../layouts/Legal.astro";
+import credits from "../assets/photos/credits.json";
+---
+
+<Legal title="Bildnachweise" description="Herkunft und Lizenzen der Fotos auf taxikules.de.">
+  <p>
+    Die Fotos auf dieser Website stammen von Wikimedia Commons und stehen unter freien Lizenzen. Für die Website wurden
+    sie verkleinert und zugeschnitten.
+  </p>
+  <ul class="credits">
+    {credits.map((c) => (
+      <li>
+        <strong>{c.use}</strong>: <a href={c.source_url} target="_blank" rel="noopener">{c.title}</a> von {c.author},
+        Lizenz{" "}
+        {c.license_url ? (
+          <a href={c.license_url} target="_blank" rel="noopener license">{c.license}</a>
+        ) : (
+          c.license
+        )}
+      </li>
+    ))}
+  </ul>
+</Legal>
+
+<style>
+  .credits li {
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+  }
+</style>
