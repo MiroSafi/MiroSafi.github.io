@@ -1,29 +1,30 @@
 ---
-import { tariff, priceNotes } from "../data/business";
+import { tariff } from "../data/business";
+import { formatEuro, getLocale, useTranslations } from "../i18n";
+
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
 ---
 
 <section id="preise" class="section pricing">
   <div class="wrap">
     <div class="section__head">
-      <span class="eyebrow">Preise</span>
-      <h2 class="section__title">Tarif Kassel</h2>
-      <p class="section__lead">
-        Sie zahlen nach Taxameter, ohne versteckte Kosten. Für Fahrten, die weiter weg führen, haben wir günstige
-        Festpreise.
-      </p>
+      <span class="eyebrow">{t.pricing.eyebrow}</span>
+      <h2 class="section__title">{t.pricing.title}</h2>
+      <p class="section__lead">{t.pricing.lead}</p>
     </div>
 
     <dl class="tariff">
-      {tariff.map((t) => (
+      {tariff.map((tile) => (
         <div class="tariff__tile card">
-          <dt>{t.label}</dt>
-          <dd>{t.value}</dd>
+          <dt>{t.pricing.tariff[tile.key]}</dt>
+          <dd><bdi>{formatEuro(tile.amount, locale)}</bdi></dd>
         </div>
       ))}
     </dl>
 
     <ul class="notes">
-      {priceNotes.map((n) => (
+      {t.pricing.notes.map((n) => (
         <li class="notes__item">
           <h3>{n.title}</h3>
           <p>{n.text}</p>

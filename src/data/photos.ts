@@ -1,6 +1,7 @@
 // Free-licensed photos from Wikimedia Commons. Sources and licenses are listed in
 // src/assets/photos/credits.json and shown on /bildnachweise.
 // Astro resizes them at build time and serves AVIF/WebP.
+// Alt texts are translated: see photoAlts in src/i18n/<language>.ts.
 import herkules from "../assets/photos/herkules.jpg";
 import kasselView from "../assets/photos/kassel-view.jpg";
 import treppenstrasse from "../assets/photos/treppenstrasse.jpg";
@@ -12,15 +13,15 @@ import muenchen from "../assets/photos/muenchen.jpg";
 import wien from "../assets/photos/wien.jpg";
 
 export const photos = {
-  herkules: { src: herkules, alt: "Der Herkules und Schloss Wilhelmshöhe in Kassel bei Nacht" },
-  kasselView: { src: kasselView, alt: "Blick vom Herkules über Kassel" },
-  treppenstrasse: { src: treppenstrasse, alt: "Die Treppenstraße in der Kasseler Innenstadt" },
-  airport: { src: airport, alt: "Abflughalle im Terminal 1 des Frankfurter Flughafens" },
-  berlin: { src: berlin, alt: "Brandenburger Tor in Berlin" },
-  frankfurt: { src: frankfurt, alt: "Skyline von Frankfurt am Main bei Nacht" },
-  duesseldorf: { src: duesseldorf, alt: "Der Medienhafen in Düsseldorf mit dem Rheinturm" },
-  muenchen: { src: muenchen, alt: "Die Frauenkirche in München" },
-  wien: { src: wien, alt: "Der Stephansdom in Wien" },
+  herkules: { src: herkules },
+  kasselView: { src: kasselView },
+  treppenstrasse: { src: treppenstrasse },
+  airport: { src: airport },
+  berlin: { src: berlin },
+  frankfurt: { src: frankfurt },
+  duesseldorf: { src: duesseldorf },
+  muenchen: { src: muenchen },
+  wien: { src: wien },
 } as const;
 
 export type PhotoKey = keyof typeof photos;

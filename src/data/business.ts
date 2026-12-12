@@ -1,10 +1,10 @@
 // Single source of truth for everything about the business.
-// Change a phone number, price or service here and it updates on every page.
+// Change a phone number, price or the address here and it updates on every page, in every language.
+// Texts (services, slogan, price notes) live in src/i18n/<language>.ts.
 
 export const business = {
   name: "Taxikules",
   brand: "Taxikules – Taxi Kassel 1a",
-  slogan: "Kassels erste Wahl. Pünktlich und fair.",
   owner: "Mierweis Safi",
   url: "https://taxikules.de",
   phone: {
@@ -31,69 +31,12 @@ export const business = {
   openingHours: "24/7",
 } as const;
 
-export const services: { title: string; description: string; slug?: string }[] = [
-  {
-    title: "Krankenfahrten",
-    slug: "krankenfahrten",
-    description: "Zu Arzt, Klinik, Dialyse und Reha. Mit Verordnung rechnen wir direkt mit der Krankenkasse ab.",
-  },
-  {
-    title: "Flughafentransfer",
-    slug: "flughafentransfer",
-    description: "Zu allen deutschen Flughäfen, zum Festpreis und auch mitten in der Nacht.",
-  },
-  {
-    title: "Rollstuhltaxi",
-    slug: "rollstuhl-und-grossraumtaxi",
-    description: "Barrierefrei unterwegs, mit Hilfe beim Ein- und Aussteigen.",
-  },
-  {
-    title: "Großraumtaxi und Gruppen",
-    slug: "rollstuhl-und-grossraumtaxi",
-    description: "Für Familien, Vereine, Feiern und alle, die viel Gepäck dabeihaben.",
-  },
-  {
-    title: "Kurierfahrten",
-    slug: "kurierfahrten",
-    description: "Dokumente, Schlüssel und Pakete direkt von A nach B, ohne Umweg.",
-  },
-  {
-    title: "Geschäftsfahrten",
-    description: "Pünktlich zum Termin, zur Messe oder zum Bahnhof Kassel-Wilhelmshöhe.",
-  },
-  {
-    title: "Stadtrundfahrten",
-    description: "Kassel entdecken, vom Herkules bis zur Innenstadt, mit Fahrern, die sich hier auskennen.",
-  },
-  {
-    title: "Rund um die Uhr",
-    description: "Tag und Nacht, auch an Wochenenden und Feiertagen.",
-  },
-  {
-    title: "Bar oder mit Karte",
-    description: "Bezahlen Sie so, wie es Ihnen am liebsten ist.",
-  },
-];
-
-// Kassel tariff shown as tiles.
+// Kassel tariff in euros, shown as tiles. Labels live in src/i18n/<language>.ts (pricing.tariff).
 export const tariff = [
-  { label: "Grundgebühr", value: "4,00 €" },
-  { label: "pro Kilometer", value: "2,80 €" },
-  { label: "Wartezeit pro Stunde", value: "36,00 €" },
-  { label: "Zuschlag Großraumtaxi", value: "6,00 €" },
-] as const;
-
-export const priceNotes = [
-  {
-    title: "Weite Fahrten zum Festpreis",
-    text: "Für Fahrten, die weiter weg führen, bieten wir günstige Festpreise. Den Preis nennen wir Ihnen vorab.",
-  },
-  { title: "Fahrten außerhalb von Kassel", text: "Für Fahrten über das Stadtgebiet hinaus bekommen Sie bis zu 20 % Rabatt." },
-  { title: "Flughafentransfer", text: "Festpreis auf Anfrage, rund um die Uhr. Den Preis kennen Sie vor der Fahrt." },
-  {
-    title: "Krankenfahrten",
-    text: "Mit Verordnung rechnen wir direkt mit Ihrer Krankenkasse ab. Sie zahlen nur die gesetzliche Zuzahlung.",
-  },
+  { key: "base", amount: 4.0 },
+  { key: "perKm", amount: 2.8 },
+  { key: "waitingPerHour", amount: 36.0 },
+  { key: "largeTaxi", amount: 6.0 },
 ] as const;
 
 // EmailJS (booking form). These are public browser keys, not secrets.

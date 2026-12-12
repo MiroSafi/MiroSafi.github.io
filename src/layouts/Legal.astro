@@ -10,7 +10,7 @@ interface Props {
 const { title, description, noindex = false } = Astro.props;
 ---
 
-<Base title={`${title} – Taxikules`} description={description} noindex={noindex}>
+<Base title={`${title} – Taxikules`} description={description} noindex={noindex} translated={false}>
   <section class="section legal">
     <div class="wrap">
       <article class="legal__card card">
@@ -45,7 +45,7 @@ const { title, description, noindex = false } = Astro.props;
   }
 
   .legal__card :global(ul) {
-    padding-left: 1.2em;
+    padding-inline-start: 1.2em;
     margin: 8px 0;
   }
 </style>

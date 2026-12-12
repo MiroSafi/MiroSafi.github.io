@@ -1,9 +1,22 @@
 ---
 import Legal from "../layouts/Legal.astro";
 import { business } from "../data/business";
+import { localeInfo, localePath, translatedLocales } from "../i18n";
 ---
 
 <Legal title="Seite nicht gefunden" description="Diese Seite gibt es nicht." noindex>
   <p>Diese Seite gibt es leider nicht (mehr).</p>
   <p><a href="/">Zur Startseite</a> oder direkt anrufen: <a href={business.phone.href}>{business.phone.display}</a></p>
+  <p>
+    {
+      translatedLocales.map((l, i) => (
+        <>
+          {i > 0 && " · "}
+          <a href={localePath(l, "/")} hreflang={l} lang={l} dir={localeInfo[l].dir}>
+            {localeInfo[l].label}
+          </a>
+        </>
+      ))
+    }
+  </p>
 </Legal>

@@ -235,7 +235,7 @@ a:hover {
 
 .skip-link {
   position: absolute;
-  left: 12px;
+  inset-inline-start: 12px;
   top: -60px;
   z-index: 2000;
   padding: 10px 14px;
@@ -265,4 +265,37 @@ a:hover {
   background: #fff3c4;
   outline: 2px dashed var(--color-error);
   padding: 0 4px;
+}
+
+/* Other scripts. DM Sans and DM Serif Display only cover Latin letters; the
+   browser falls back letter by letter to Manrope / Playfair Display (Cyrillic)
+   and Noto Sans / Noto Naskh Arabic. */
+:root {
+  --font-body: "DM Sans", "Manrope", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-display: "DM Serif Display", "Playfair Display", "Noto Naskh Arabic", Georgia, serif;
+}
+
+/* Arabic letters join up: no letter spacing or capitals, and a little more line height. */
+:lang(ar) {
+  letter-spacing: 0 !important;
+}
+
+:lang(ar) .eyebrow {
+  text-transform: none;
+  font-size: 0.85rem;
+}
+
+:lang(ar) body,
+html:lang(ar) {
+  line-height: 1.75;
+}
+
+:lang(ar) h1,
+:lang(ar) h2 {
+  line-height: 1.35;
+}
+
+/* Arrows point the way you read. */
+[dir="rtl"] .icon-arrow {
+  transform: scaleX(-1);
 }
