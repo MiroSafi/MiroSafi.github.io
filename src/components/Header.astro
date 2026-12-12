@@ -15,9 +15,9 @@ const home = localePath(locale, "/");
 
 const menuItems = [
   { href: `${home}#leistungen`, label: t.header.nav.services },
-  { href: `${home}#preise`, label: t.header.nav.prices },
-  { href: `${home}#ueber-uns`, label: t.header.nav.about },
   { href: `${home}#buchen`, label: t.header.nav.book },
+  { href: `${home}#ueber-uns`, label: t.header.nav.about },
+  { href: `${home}#preise`, label: t.header.nav.prices },
 ];
 
 const basePath = stripLocale(Astro.url.pathname);
