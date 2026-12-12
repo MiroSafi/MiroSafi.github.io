@@ -5,15 +5,16 @@ import { business } from "../data/business";
 import { photos } from "../data/photos";
 
 const cities = [
+  { name: "Wien", photo: photos.wien },
   { name: "Berlin", photo: photos.berlin },
   { name: "Frankfurt", photo: photos.frankfurt },
-  { name: "Paris", photo: photos.paris },
-  { name: "Wien", photo: photos.wien },
+  { name: "Düsseldorf", photo: photos.duesseldorf },
+  { name: "München", photo: photos.muenchen },
 ];
 
 const reasons = [
   "Pünktlich: Wir sind da, wenn wir es zusagen",
-  "Faire Preise nach Taxameter, Festpreise für lange Strecken",
+  "Faire Preise nach Taxameter, günstige Festpreise für weite Fahrten",
   "Krankenfahrten mit direkter Abrechnung über die Krankenkasse",
   "Flughafentransfer zu allen deutschen Flughäfen",
   "Gepflegte, komfortable Fahrzeuge",
@@ -73,7 +74,7 @@ const reasons = [
         <ul class="cities__list">
           {cities.map((c) => (
             <li class="city">
-              <Image src={c.photo.src} alt={c.photo.alt} width={320} height={220} fit="cover" format="webp" />
+              <Image src={c.photo.src} alt={c.photo.alt} width={640} height={440} fit="cover" format="webp" />
               <span class="city__name">{c.name}</span>
             </li>
           ))}
@@ -176,6 +177,12 @@ const reasons = [
     overflow: hidden;
     aspect-ratio: 16 / 11;
     background: var(--color-bg-deep);
+  }
+
+  /* An odd number of cities: let the last one fill the whole row. */
+  .city:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 32 / 11;
   }
 
   .city :global(img) {

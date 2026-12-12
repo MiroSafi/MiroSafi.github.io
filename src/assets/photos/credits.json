@@ -54,15 +54,6 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
-    "file": "paris.jpg",
-    "use": "Städte: Paris",
-    "title": "Seine and Eiffel Tower from Tour Saint Jacques 2013-08.JPG",
-    "author": "Zinneke",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Seine_and_Eiffel_Tower_from_Tour_Saint_Jacques_2013-08.JPG",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
-  },
-  {
     "file": "wien.jpg",
     "use": "Städte: Wien",
     "title": "WLM - 2020 - Stephansdom - 01.jpg",
@@ -70,5 +61,23 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:WLM_-_2020_-_Stephansdom_-_01.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "file": "duesseldorf.jpg",
+    "use": "Städte: Düsseldorf",
+    "title": "Düsseldorf, Medienhafen -- 2015 -- 8131.jpg",
+    "author": "Dietmar Rabich",
+    "source_url": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Medienhafen_--_2015_--_8131.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "file": "muenchen.jpg",
+    "use": "Städte: München",
+    "title": "Frauenkirche Munich March 2013.JPG",
+    "author": "Martin Falbisoner",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Frauenkirche_Munich_March_2013.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
   }
 ]
