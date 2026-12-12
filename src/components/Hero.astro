@@ -34,7 +34,8 @@ const t = useTranslations(locale);
         {t.hero.direct} <a href={business.phone.href}><bdi>{business.phone.display}</bdi></a>{" · "}<a
           href={business.whatsapp.href}
           target="_blank"
-          rel="noopener">WhatsApp</a
+          rel="noopener"
+          class="hero__wa"><Icon name="whatsapp" />WhatsApp</a
         >
       </p>
 
@@ -140,6 +141,19 @@ const t = useTranslations(locale);
   .hero__direct a {
     color: #fff;
     font-weight: 700;
+  }
+
+  .hero__wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    vertical-align: bottom;
+  }
+
+  .hero__wa :global(svg) {
+    width: 16px;
+    height: 16px;
+    color: var(--color-whatsapp-on-dark);
   }
 
   .hero__chips {
