@@ -4,7 +4,7 @@
 export const business = {
   name: "Taxikules",
   brand: "Taxikules – Taxi Kassel 1a",
-  slogan: "Pünktlich. Zuverlässig. Taxi Kassel 1a",
+  slogan: "Kassels erste Wahl. Pünktlich und fair.",
   owner: "Mierweis Safi",
   url: "https://taxikules.de",
   phone: {
