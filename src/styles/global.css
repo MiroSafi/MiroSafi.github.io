@@ -14,7 +14,8 @@
   --color-accent-hover: #14273f;
   --color-on-dark: #f5efe3;
   --color-on-dark-muted: #c9c1b2;
-  --color-whatsapp: #1f7a4d;
+  --color-whatsapp: #1f7a4d; /* WhatsApp mark on light backgrounds */
+  --color-whatsapp-on-dark: #6fcf97; /* WhatsApp mark on the dark footer and hero */
   --color-error: #a3261b;
 
   --font-body: "DM Sans", system-ui, sans-serif;
@@ -265,6 +266,12 @@ a:hover {
   background: #fff3c4;
   outline: 2px dashed var(--color-error);
   padding: 0 4px;
+}
+
+/* The WhatsApp mark is always green, so it is recognised at a glance. The muted
+   green matches the ivory and anthracite palette better than WhatsApp's bright brand green. */
+.icon-whatsapp {
+  color: var(--color-whatsapp);
 }
 
 /* Other scripts. DM Sans and DM Serif Display only cover Latin letters; the
