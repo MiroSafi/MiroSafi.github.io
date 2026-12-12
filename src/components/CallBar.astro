@@ -1,20 +1,24 @@
 ---
 import Icon from "./Icon.astro";
 import { business } from "../data/business";
+import { getLocale, localePath, useTranslations } from "../i18n";
+
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
 ---
 
-<nav class="callbar" aria-label="Schnellkontakt">
+<nav class="callbar" aria-label={t.callbar.label}>
   <a class="callbar__item callbar__item--primary" href={business.phone.href}>
     <Icon name="phone" />
-    Anrufen
+    {t.callbar.call}
   </a>
   <a class="callbar__item" href={business.whatsapp.href} target="_blank" rel="noopener">
     <Icon name="whatsapp" />
-    WhatsApp
+    {t.callbar.whatsapp}
   </a>
-  <a class="callbar__item" href="/#buchen">
+  <a class="callbar__item" href={`${localePath(locale, "/")}#buchen`}>
     <Icon name="calendar" />
-    Buchen
+    {t.callbar.book}
   </a>
 </nav>
 

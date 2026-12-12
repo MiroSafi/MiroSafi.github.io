@@ -1,6 +1,10 @@
 ---
 import Icon from "./Icon.astro";
 import { business } from "../data/business";
+import { getLocale, useTranslations } from "../i18n";
+
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
 ---
 
 <section class="hero">
@@ -12,41 +16,36 @@ import { business } from "../data/business";
 
   <div class="wrap hero__inner">
     <div class="hero__text">
-      <span class="eyebrow hero__eyebrow">{business.slogan}</span>
-      <h1 class="hero__title">Taxi in Kassel, wann immer Sie es brauchen.</h1>
-      <p class="hero__lead">
-        Komfortabel und zuverlässig. Ob Stadtfahrt, Flughafen oder Arzttermin: Wir sind rund um die Uhr für Sie da.
-      </p>
+      <span class="eyebrow hero__eyebrow">{t.slogan}</span>
+      <h1 class="hero__title">{t.hero.title}</h1>
+      <p class="hero__lead">{t.hero.lead}</p>
 
       <div class="hero__actions">
         <a class="button hero__call" href={business.phone.href}>
           <Icon name="phone" />
-          Anrufen
+          {t.hero.call}
         </a>
         <a class="button button--accent" href="#buchen">
           <Icon name="calendar" />
-          Reservieren
+          {t.hero.reserve}
         </a>
       </div>
       <p class="hero__direct">
-        oder direkt: <a href={business.phone.href}>{business.phone.display}</a>{" · "}<a
+        {t.hero.direct} <a href={business.phone.href}><bdi>{business.phone.display}</bdi></a>{" · "}<a
           href={business.whatsapp.href}
           target="_blank"
           rel="noopener">WhatsApp</a
         >
       </p>
 
-      <ul class="hero__chips" aria-label="Auf einen Blick">
-        <li class="chip hero__chip"><Icon name="check" class="chip__icon" />24/7 erreichbar</li>
-        <li class="chip hero__chip"><Icon name="check" class="chip__icon" />Kartenzahlung</li>
-        <li class="chip hero__chip"><Icon name="check" class="chip__icon" />Krankenfahrten</li>
-        <li class="chip hero__chip"><Icon name="check" class="chip__icon" />Flughafentransfer</li>
+      <ul class="hero__chips" aria-label={t.hero.chipsLabel}>
+        {t.hero.chips.map((chip) => <li class="chip hero__chip"><Icon name="check" class="chip__icon" />{chip}</li>)}
       </ul>
     </div>
 
     <p class="hero__badge">
       <Icon name="pin" />
-      Kassel und Umgebung
+      {t.hero.badge}
     </p>
   </div>
 </section>
@@ -200,6 +199,17 @@ import { business } from "../data/business";
       );
     }
 
+    /* Right-to-left pages: the text sits on the right, so darken that side. */
+    :global([dir="rtl"]) .hero__bg::after {
+      background: linear-gradient(
+        to left,
+        rgba(13, 13, 12, 0.9) 0%,
+        rgba(13, 13, 12, 0.7) 40%,
+        rgba(13, 13, 12, 0.2) 75%,
+        rgba(13, 13, 12, 0.05) 100%
+      );
+    }
+
     .hero__inner {
       padding-block: 96px;
     }
@@ -210,7 +220,7 @@ import { business } from "../data/business";
 
     .hero__badge {
       position: absolute;
-      right: var(--gutter);
+      inset-inline-end: var(--gutter);
       bottom: 28px;
       display: inline-flex;
       align-items: center;

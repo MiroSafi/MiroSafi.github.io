@@ -1,24 +1,24 @@
 ---
 import Icon from "./Icon.astro";
-import { services } from "../data/business";
+import { getLocale, localePath, useTranslations } from "../i18n";
+
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
 ---
 
 <section id="leistungen" class="section">
   <div class="wrap">
     <div class="section__head">
-      <span class="eyebrow">Leistungen</span>
-      <h2 class="section__title">Wohin darf es gehen?</h2>
-      <p class="section__lead">
-        Ob zum Arzt, zum Flughafen oder einfach nach Hause: Wir bringen Sie sicher ans Ziel, in Kassel und weit darüber
-        hinaus.
-      </p>
+      <span class="eyebrow">{t.services.eyebrow}</span>
+      <h2 class="section__title">{t.services.title}</h2>
+      <p class="section__lead">{t.services.lead}</p>
     </div>
 
     <ul class="services card">
-      {services.map((s) => (
+      {t.services.items.map((s) => (
         <li class="services__item">
           {s.slug ? (
-            <a class="services__link" href={`/leistungen/${s.slug}`}>
+            <a class="services__link" href={localePath(locale, `/leistungen/${s.slug}`)}>
               <h3>
                 {s.title}
                 <Icon name="arrow" />
@@ -79,6 +79,10 @@ import { services } from "../data/business";
 
   .services__link:hover :global(svg) {
     transform: translateX(3px);
+  }
+
+  :global([dir="rtl"]) .services__link:hover :global(svg) {
+    transform: scaleX(-1) translateX(3px);
   }
 
   .services__link:hover h3 {

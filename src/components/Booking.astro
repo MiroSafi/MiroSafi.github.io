@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import { business, emailjs } from "../data/business";
+import { getLocale, localeInfo, useTranslations } from "../i18n";
 
 interface Props {
   /** Pre-filled text for the message field, e.g. on a service page. */
@@ -8,25 +9,33 @@ interface Props {
 }
 
 const { note = "" } = Astro.props;
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
+const b = t.booking;
+// Texts the browser script needs (validation and status messages).
+const clientText = {
+  errors: b.errors,
+  submit: b.submit,
+  sending: b.sending,
+  // Requests from the translated pages arrive with the language noted, in German.
+  languageNote: locale === "de" ? "" : `[Sprache der Anfrage: ${localeInfo[locale].nameInGerman}]`,
+};
 ---
 
 <section id="buchen" class="section booking">
   <div class="wrap booking__grid">
     <div class="section__head booking__head">
-      <span class="eyebrow">Reservieren</span>
-      <h2 class="section__title">Fahrt im Voraus buchen</h2>
-      <p class="section__lead">
-        Schicken Sie uns Ihre Fahrt, wir bestätigen sie telefonisch oder per E-Mail. Für sofortige Fahrten rufen Sie
-        uns am besten direkt an.
-      </p>
+      <span class="eyebrow">{b.eyebrow}</span>
+      <h2 class="section__title">{b.title}</h2>
+      <p class="section__lead">{b.lead}</p>
       <div class="booking__direct">
         <a class="button button--dark" href={business.phone.href}>
           <Icon name="phone" />
-          {business.phone.display}
+          <bdi>{business.phone.display}</bdi>
         </a>
         <a class="button button--ghost" href={business.whatsapp.href} target="_blank" rel="noopener">
           <Icon name="whatsapp" />
-          WhatsApp
+          {t.callbar.whatsapp}
         </a>
       </div>
     </div>
@@ -38,68 +47,68 @@ const { note = "" } = Astro.props;
         data-service={emailjs.serviceId}
         data-template={emailjs.templateId}
         data-key={emailjs.publicKey}
+        data-text={JSON.stringify(clientText)}
       >
         <fieldset class="form__set">
-          <legend>Ihre Fahrt</legend>
+          <legend>{b.legendTrip}</legend>
           <div class="field field--full">
-            <label for="abholadresse">Abholadresse *</label>
+            <label for="abholadresse">{b.pickup} *</label>
             <input id="abholadresse" name="abholadresse" type="text" autocomplete="street-address" required />
           </div>
           <div class="field field--full">
-            <label for="zieladresse">Zieladresse</label>
+            <label for="zieladresse">{b.destination}</label>
             <input id="zieladresse" name="zieladresse" type="text" autocomplete="off" />
           </div>
           <div class="field">
-            <label for="termin">Datum *</label>
+            <label for="termin">{b.date} *</label>
             <input id="termin" name="termin" type="date" required />
           </div>
           <div class="field">
-            <label for="zeit">Uhrzeit *</label>
+            <label for="zeit">{b.time} *</label>
             <input id="zeit" name="zeit" type="time" required />
           </div>
           <div class="field">
-            <label for="passagiere">Fahrgäste</label>
+            <label for="passagiere">{b.passengers}</label>
             <input id="passagiere" name="passagiere" type="number" min="1" max="16" value="1" inputmode="numeric" />
           </div>
         </fieldset>
 
         <fieldset class="form__set">
-          <legend>Ihre Kontaktdaten</legend>
+          <legend>{b.legendContact}</legend>
           <div class="field field--full">
-            <label for="name">Name *</label>
+            <label for="name">{b.name} *</label>
             <input id="name" name="name" type="text" autocomplete="name" required />
           </div>
           <div class="field">
-            <label for="telefon">Telefon *</label>
+            <label for="telefon">{b.phone} *</label>
             <input id="telefon" name="telefon" type="tel" autocomplete="tel" required />
           </div>
           <div class="field">
-            <label for="email">E-Mail</label>
+            <label for="email">{b.email}</label>
             <input id="email" name="email" type="email" autocomplete="email" />
           </div>
           <div class="field field--full">
-            <label for="message">Nachricht</label>
-            <textarea id="message" name="message" rows="3" placeholder="z. B. viel Gepäck, Kindersitz, Rollstuhl">{note}</textarea>
+            <label for="message">{b.message}</label>
+            <textarea id="message" name="message" rows="3" placeholder={b.messagePlaceholder}>{note}</textarea>
           </div>
         </fieldset>
 
         <label class="form__consent">
           <input type="checkbox" name="consent" required />
           <span>
-            Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der{" "}
-            <a href="/datenschutz">Datenschutzerklärung</a>. *
+            {b.consent} <a href="/datenschutz" hreflang="de">{b.privacyLink}</a>. *
           </span>
         </label>
 
         <p class="form__error" role="alert" hidden></p>
-        <button class="button button--accent form__submit" type="submit">Anfrage senden</button>
-        <p class="form__hint">* Pflichtfeld</p>
+        <button class="button button--accent form__submit" type="submit">{b.submit}</button>
+        <p class="form__hint">* {b.required}</p>
       </form>
 
       <div class="form__success" role="status" hidden>
         <span class="form__success-icon"><Icon name="check" /></span>
-        <h3>Danke, Ihre Anfrage ist da!</h3>
-        <p>Wir melden uns in Kürze, um Ihre Fahrt zu bestätigen. Eilig? Rufen Sie uns an: <a href={business.phone.href}>{business.phone.display}</a></p>
+        <h3>{b.successTitle}</h3>
+        <p>{b.successText} <a href={business.phone.href}><bdi>{business.phone.display}</bdi></a></p>
       </div>
     </div>
   </div>
@@ -122,16 +131,13 @@ const { note = "" } = Astro.props;
     if (!dateInput.value) dateInput.value = today;
   }
 
-  const messages: Record<string, string> = {
-    abholadresse: "Bitte geben Sie eine Abholadresse an.",
-    termin: "Bitte wählen Sie ein Datum (heute oder später).",
-    zeit: "Bitte wählen Sie eine Uhrzeit.",
-    name: "Bitte geben Sie Ihren Namen an.",
-    telefon: "Bitte geben Sie eine Telefonnummer an, damit wir Sie erreichen.",
-    email: "Bitte prüfen Sie die E-Mail-Adresse.",
-    passagiere: "Bitte geben Sie zwischen 1 und 16 Fahrgäste an.",
-    consent: "Bitte bestätigen Sie die Einwilligung zur Datenverarbeitung.",
-  };
+  const text: {
+    errors: Record<string, string>;
+    submit: string;
+    sending: string;
+    languageNote: string;
+  } = JSON.parse(form?.dataset.text ?? "{}");
+  const messages = text.errors ?? {};
 
   function showError(text: string) {
     if (!errorBox) return;
@@ -144,7 +150,7 @@ const { note = "" } = Astro.props;
     if (!form || !submit || !errorBox) return;
     errorBox.hidden = true;
 
-    // German validation messages, focus the first problem.
+    // Validation messages in the page language, focus the first problem.
     const invalid = Array.from(form.elements).find(
       (el): el is HTMLInputElement => el instanceof HTMLInputElement && !el.checkValidity(),
     );
@@ -153,7 +159,7 @@ const { note = "" } = Astro.props;
       invalid.setAttribute("aria-invalid", "true");
       // Show the message right under the field that needs attention.
       invalid.closest(".field, .form__consent")?.after(errorBox);
-      showError(messages[invalid.name] ?? "Bitte prüfen Sie Ihre Angaben.");
+      showError(messages[invalid.name] ?? messages.generic);
       invalid.focus();
       return;
     }
@@ -163,9 +169,10 @@ const { note = "" } = Astro.props;
     for (const key of ["name", "email", "telefon", "abholadresse", "zieladresse", "termin", "zeit", "passagiere", "message"]) {
       params[key] = String(data.get(key) ?? "");
     }
+    if (text.languageNote) params.message = `${text.languageNote}\n${params.message}`.trim();
 
     submit.disabled = true;
-    submit.textContent = "Wird gesendet …";
+    submit.textContent = text.sending;
 
     try {
       await emailjs.send(form.dataset.service!, form.dataset.template!, params, { publicKey: form.dataset.key! });
@@ -173,10 +180,10 @@ const { note = "" } = Astro.props;
       if (success) success.hidden = false;
     } catch {
       submit.before(errorBox);
-      showError("Das hat leider nicht geklappt. Bitte rufen Sie uns an oder schreiben Sie uns per WhatsApp.");
+      showError(messages.send);
     } finally {
       submit.disabled = false;
-      submit.textContent = "Anfrage senden";
+      submit.textContent = text.submit;
     }
   });
 </script>

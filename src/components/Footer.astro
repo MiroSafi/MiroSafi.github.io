@@ -2,6 +2,11 @@
 import Icon from "./Icon.astro";
 import { business } from "../data/business";
 import { servicePages } from "../data/servicePages";
+import { getLocale, localePath, useTranslations } from "../i18n";
+
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
+
 const year = new Date().getFullYear();
 ---
 
@@ -9,15 +14,15 @@ const year = new Date().getFullYear();
   <div class="wrap footer__grid">
     <div class="footer__brand">
       <p class="footer__name">Taxikules</p>
-      <p class="footer__slogan">{business.slogan}</p>
+      <p class="footer__slogan">{t.slogan}</p>
     </div>
 
-    <nav class="footer__services" aria-label="Leistungen">
-      <p class="footer__heading">Leistungen</p>
+    <nav class="footer__services" aria-label={t.footer.servicesHeading}>
+      <p class="footer__heading">{t.footer.servicesHeading}</p>
       <ul>
         {servicePages.map((p) => (
           <li>
-            <a href={`/leistungen/${p.slug}`}>{p.name}</a>
+            <a href={localePath(locale, `/leistungen/${p.slug}`)}>{t.servicePages[p.slug].name}</a>
           </li>
         ))}
       </ul>
@@ -26,11 +31,11 @@ const year = new Date().getFullYear();
     <ul class="footer__contact">
       <li>
         <Icon name="phone" />
-        <a href={business.phone.href}>{business.phone.international}</a>
+        <a href={business.phone.href}><bdi>{business.phone.international}</bdi></a>
       </li>
       <li>
         <Icon name="whatsapp" />
-        <a href={business.whatsapp.href} target="_blank" rel="noopener">WhatsApp {business.whatsapp.display}</a>
+        <a href={business.whatsapp.href} target="_blank" rel="noopener">WhatsApp <bdi>{business.whatsapp.display}</bdi></a>
       </li>
       <li>
         <Icon name="mail" />
@@ -38,7 +43,7 @@ const year = new Date().getFullYear();
       </li>
       <li>
         <Icon name="pin" />
-        <span>{business.address.street}, {business.address.postalCode} {business.address.city}</span>
+        <span lang="de" dir="ltr">{business.address.street}, {business.address.postalCode} {business.address.city}</span>
       </li>
       <li>
         <Icon name="instagram" />
@@ -49,11 +54,12 @@ const year = new Date().getFullYear();
 
   <div class="wrap footer__bottom">
     <p>© {year} Taxikules</p>
-    <nav aria-label="Rechtliches" class="footer__legal">
-      <a href="/impressum">Impressum</a>
-      <a href="/datenschutz">Datenschutz</a>
-      <a href="/datenschutz#analyse" data-consent-open>Cookie-Einstellungen</a>
-      <a href="/bildnachweise">Bildnachweise</a>
+    <nav aria-label={t.footer.legalLabel} class="footer__legal">
+      <a href="/impressum" hreflang="de">{t.footer.imprint}</a>
+      <a href="/datenschutz" hreflang="de">{t.footer.privacy}</a>
+      <a href="/datenschutz#analyse" data-consent-open>{t.footer.cookieSettings}</a>
+      <a href="/bildnachweise" hreflang="de">{t.footer.credits}</a>
+      {t.footer.germanOnly && <span class="footer__note">{t.footer.germanOnly}</span>}
     </nav>
   </div>
 </footer>
@@ -140,7 +146,8 @@ const year = new Date().getFullYear();
     gap: 4px 20px;
   }
 
-  .footer__legal a {
+  .footer__legal a,
+  .footer__note {
     padding-block: 6px;
   }
 

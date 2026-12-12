@@ -1,0 +1,16 @@
+---
+// /en/leistungen/<slug>, /ru/leistungen/<slug>, /ar/leistungen/<slug>
+import ServicePage from "../../../views/ServicePage.astro";
+import { servicePages } from "../../../data/servicePages";
+import { translatedLocales } from "../../../i18n";
+
+export function getStaticPaths() {
+  return translatedLocales.flatMap((lang) =>
+    servicePages.map((p) => ({ params: { lang, slug: p.slug }, props: { slug: p.slug } })),
+  );
+}
+
+const { slug } = Astro.props;
+---
+
+<ServicePage slug={slug} />
