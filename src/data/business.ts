@@ -19,7 +19,7 @@ export const business = {
   email: "taxikules@gmail.com",
   instagram: "https://www.instagram.com/taxikassel_taxikules/",
   address: {
-    street: "Am Bettenhäuser Bahnhof 5",
+    street: "Leipziger Straße 242",
     postalCode: "34123",
     city: "Kassel",
     region: "Hessen",
@@ -78,12 +78,16 @@ export const services: { title: string; description: string; slug?: string }[] =
 // Kassel tariff shown as tiles.
 export const tariff = [
   { label: "Grundgebühr", value: "4,00 €" },
-  { label: "pro Kilometer", value: "2,10 €" },
+  { label: "pro Kilometer", value: "2,80 €" },
   { label: "Wartezeit pro Stunde", value: "36,00 €" },
   { label: "Zuschlag Großraumtaxi", value: "6,00 €" },
 ] as const;
 
 export const priceNotes = [
+  {
+    title: "Weite Fahrten zum Festpreis",
+    text: "Für Fahrten, die weiter weg führen, bieten wir günstige Festpreise. Den Preis nennen wir Ihnen vorab.",
+  },
   { title: "Fahrten außerhalb von Kassel", text: "Für Fahrten über das Stadtgebiet hinaus bekommen Sie bis zu 20 % Rabatt." },
   { title: "Flughafentransfer", text: "Festpreis auf Anfrage, rund um die Uhr. Den Preis kennen Sie vor der Fahrt." },
   {
