@@ -169,6 +169,7 @@ const en: typeof de = {
   },
   footer: {
     servicesHeading: "Services",
+    moreSites: "More websites",
     legalLabel: "Legal",
     imprint: "Legal notice",
     privacy: "Privacy policy",

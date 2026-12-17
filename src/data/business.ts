@@ -39,6 +39,16 @@ export const tariff = [
   { key: "largeTaxi", amount: 6.0 },
 ] as const;
 
+// Other websites linked in the footer (shown in this order).
+export const relatedSites = [
+  "minicarkassel.de",
+  "taxiblitz-kassel.de",
+  "taxidirekt-kassel.de",
+  "taxifunk-kassel.de",
+  "taxiherkules.de",
+  "taxikassel.net",
+] as const;
+
 // EmailJS (booking form). These are public browser keys, not secrets.
 export const emailjs = {
   serviceId: "service_qm7qwh2",

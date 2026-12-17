@@ -1,6 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-import { business } from "../data/business";
+import { business, relatedSites } from "../data/business";
 import { servicePages } from "../data/servicePages";
 import { getLocale, localePath, useTranslations } from "../i18n";
 
@@ -51,6 +51,17 @@ const year = new Date().getFullYear();
       </li>
     </ul>
   </div>
+
+  <nav class="wrap footer__sites" aria-label={t.footer.moreSites}>
+    <p class="footer__heading">{t.footer.moreSites}</p>
+    <ul>
+      {relatedSites.map((domain) => (
+        <li>
+          <a href={`https://${domain}`} target="_blank" rel="noopener" dir="ltr">{domain}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 
   <div class="wrap footer__bottom">
     <p>© {year} Taxikules</p>
@@ -132,8 +143,31 @@ const year = new Date().getFullYear();
     color: var(--color-whatsapp-on-dark);
   }
 
+  .footer__sites {
+    margin-top: 32px;
+  }
+
+  .footer__sites ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  .footer__sites a {
+    display: inline-block;
+    padding-block: 6px;
+    color: var(--color-on-dark-muted);
+    font-size: 0.95rem;
+  }
+
+  .footer__sites a:hover {
+    color: var(--color-on-dark);
+  }
+
   .footer__bottom {
-    margin-top: 40px;
+    margin-top: 24px;
     padding-block: 20px;
     border-top: 1px solid #3a3936;
     display: flex;

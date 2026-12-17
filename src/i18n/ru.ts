@@ -169,6 +169,7 @@ const ru: typeof de = {
   },
   footer: {
     servicesHeading: "Услуги",
+    moreSites: "Другие сайты",
     legalLabel: "Правовая информация",
     imprint: "Выходные данные",
     privacy: "Конфиденциальность",
