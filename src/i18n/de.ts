@@ -166,6 +166,7 @@ const de = {
   },
   footer: {
     servicesHeading: "Leistungen",
+    moreSites: "Weitere Seiten",
     legalLabel: "Rechtliches",
     imprint: "Impressum",
     privacy: "Datenschutz",

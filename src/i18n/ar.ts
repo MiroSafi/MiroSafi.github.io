@@ -169,6 +169,7 @@ const ar: typeof de = {
   },
   footer: {
     servicesHeading: "خدماتنا",
+    moreSites: "مواقع أخرى",
     legalLabel: "معلومات قانونية",
     imprint: "بيانات الناشر",
     privacy: "سياسة الخصوصية",
