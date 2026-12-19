@@ -55,9 +55,9 @@ const year = new Date().getFullYear();
   <nav class="wrap footer__sites" aria-label={t.footer.moreSites}>
     <p class="footer__heading">{t.footer.moreSites}</p>
     <ul>
-      {relatedSites.map((domain) => (
+      {relatedSites.map((site) => (
         <li>
-          <a href={`https://${domain}`} target="_blank" rel="noopener" dir="ltr">{domain}</a>
+          <a href={site.url} target="_blank" rel="noopener" dir="ltr">{site.label}</a>
         </li>
       ))}
     </ul>
