@@ -40,14 +40,24 @@ export const tariff = [
 ] as const;
 
 // Other websites linked in the footer (shown in this order).
-export const relatedSites = [
-  "minicarkassel.de",
-  "taxiblitz-kassel.de",
-  "taxidirekt-kassel.de",
-  "taxifunk-kassel.de",
-  "taxiherkules.de",
-  "taxikassel.net",
-] as const;
+export const relatedSites: { label: string; url: string }[] = [
+  { label: "minicarkassel.de", url: "https://minicarkassel.de" },
+  { label: "taxiblitz-kassel.de", url: "https://taxiblitz-kassel.de" },
+  { label: "taxidirekt-kassel.de", url: "https://taxidirekt-kassel.de" },
+  { label: "taxifunk-kassel.de", url: "https://taxifunk-kassel.de" },
+  { label: "taxiherkules.de", url: "https://taxiherkules.de" },
+  { label: "taxikassel.net", url: "https://taxikassel.net" },
+  { label: "google.de", url: "https://google.de" },
+  { label: "hna.de", url: "https://hna.de" },
+  { label: "wien.at", url: "https://wien.at" },
+  { label: "taxi.de", url: "https://taxi.de" },
+  { label: "uber.de", url: "https://uber.de" },
+  { label: "freenow.de", url: "https://freenow.de" },
+  {
+    label: "kassel.de – Taxen und Mietwagen",
+    url: "https://www.kassel.de/buerger/verkehr_und_mobilitaet/taxen-und-mietwagen/carsharing-mietwagen-taxis.php",
+  },
+];
 
 // EmailJS (booking form). These are public browser keys, not secrets.
 export const emailjs = {
